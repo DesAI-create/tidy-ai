@@ -1,73 +1,74 @@
-# Welcome to your Lovable project
+# Tidy AI
 
-## Project info
+Assistant de gestion documentaire intelligent : upload de documents (PDF, DOCX, XLSX, PPTX, images, audio, vidéo, CSV, TXT), extraction et analyse automatique par IA, recherche et chat en langage naturel avec citations de sources, et visualisation en graphe des liens entre documents.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Stack technique
 
-## How can I edit this code?
+- **Frontend** : Vite, React 18, TypeScript, Tailwind CSS, shadcn-ui (Radix)
+- **Backend** : Supabase (Postgres + pgvector, Auth, Storage, Edge Functions Deno)
+- **IA** : Google Gemini (extraction de contenu, analyse, embeddings, chat)
 
-There are several ways of editing your application.
+## Prérequis
 
-**Use Lovable**
+- Node.js 20+
+- Un projet Supabase (base de données + auth + storage)
+- Une clé API Google Gemini (configurée côté Supabase, voir `supabase/functions`)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Démarrage local
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Installer les dépendances
+npm ci
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Copier le fichier d'environnement et renseigner vos valeurs Supabase
+cp .env.example .env
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Lancer le serveur de dev
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Variables d'environnement
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Voir [.env.example](.env.example) :
 
-**Use GitHub Codespaces**
+| Variable | Description |
+|---|---|
+| `VITE_SUPABASE_PROJECT_ID` | Identifiant du projet Supabase |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Clé publique (anon/publishable) Supabase |
+| `VITE_SUPABASE_URL` | URL du projet Supabase |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Les fonctions Edge (`supabase/functions/`) nécessitent en plus, côté Supabase (pas dans ce `.env` frontend) :
+- `GEMINI_API_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` (fourni automatiquement par Supabase pour les fonctions Edge)
 
-## What technologies are used for this project?
+## Scripts disponibles
 
-This project is built with:
+| Commande | Description |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production |
+| `npm run lint` | Lint ESLint |
+| `npm run typecheck` | Vérification des types TypeScript |
+| `npm run test` | Suite de tests (Vitest) |
+| `npm run preview` | Prévisualisation du build de production |
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Base de données
 
-## How can I deploy this project?
+Les migrations SQL se trouvent dans `supabase/migrations/`. Pour appliquer les migrations sur votre projet Supabase :
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+```sh
+supabase db push
+```
 
-## Can I connect a custom domain to my Lovable project?
+## Structure du projet
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```
+src/
+  pages/         # Pages de l'application (Accueil, Chat, Documents, Graphe, ...)
+  components/    # Composants applicatifs + primitives shadcn-ui (components/ui)
+  hooks/         # Logique métier (auth, documents, chat, projets, liens)
+  integrations/  # Client Supabase généré et types de base de données
+supabase/
+  functions/     # Fonctions Edge Deno (analyze-document, chat-documents, search-documents)
+  migrations/    # Migrations SQL (schéma, RLS, pgvector)
+```
