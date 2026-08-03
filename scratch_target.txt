@@ -1,0 +1,161 @@
+    // Call AI for analysis
+    const prompt = `Tu es un assistant d'analyse documentaire. Analyse le document suivant et retourne un JSON structuré.
+
+Nom du fichier: ${doc.original_filename}
+Type: ${doc.file_type}
+Contenu (extrait): ${textContent.slice(0, 8000)}
+
+Retourne UNIQUEMENT un objet JSON avec:
+- summary: résumé en 2-3 phrases en français
+- keywords: tableau de 5-10 mots-clés pertinents en français
+- category: une catégorie parmi [juridique, finance, personnel, technique, administratif, commercial, médical, éducation, autre]
+- entities: objet avec dates (tableau de dates trouvées), persons (tableau de noms de personnes), amounts (tableau de montants financiers)
+
+Si le contenu est insuffisant, génère des métadonnées basées sur le nom du fichier.`;
+
+    const aiResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${GEMINI_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "google/gemini-3-flash-preview",
+        messages: [{ role: "user", content: prompt }],
+        tools: [{
+          type: "function",
+          function: {
+            name: "analyze_document",
+            description: "Structured document analysis",
+            parameters: {
+              type: "object",
+              properties: {
+                summary: { type: "string" },
+                keywords: { type: "array", items: { type: "string" } },
+                category: { type: "string" },
+                entities: {
+                  type: "object",
+                  properties: {
+                    dates: { type: "array", items: { type: "string" } },
+                    persons: { type: "array", items: { type: "string" } },
+                    amounts: { type: "array", items: { type: "string" } },
+                  },
+                },
+              },
+              required: ["summary", "keywords", "category", "entities"],
+            },
+          },
+        }],
+        tool_choice: { type: "function", function: { name: "analyze_document" } },
+      }),
+    });
+
+    if (!aiResponse.ok) {
+      const errText = await aiResponse.text();
+      console.error("AI error:", aiResponse.status, errText);
+      throw new Error(`AI analysis failed: ${aiResponse.status}`);
+    }
+
+    const aiData = await aiResponse.json();
+    const toolCall = aiData.choices?.[0]?.message?.tool_calls?.[0];
+    
+    let analysis;
+    if (toolCall?.function?.arguments) {
+      analysis = JSON.parse(toolCall.function.arguments);
+    } else {
+      const content = aiData.choices?.[0]?.message?.content || "";
+      const jsonMatch = content.match(/\{[\s\S]*\}/);
+      analysis = jsonMatch ? JSON.parse(jsonMatch[0]) : null;
+    }
+
+    if (!analysis) throw new Error("Could not parse AI response");
+
+    // Update document with analysis - store more text for better RAG
+    await supabase.from("documents").update({
+      content_text: textContent.slice(0, 50000),
+      summary: analysis.summary || "",
+      keywords: analysis.keywords || [],
+      category: analysis.category || "autre",
+      extracted_entities: analysis.entities || {},
+      processing_status: "completed",
+    }).eq("id", documentId);
+
+    // ── CHUNKING + EMBEDDINGS (pgvector) ─────────────────────────────
+    try {
+      // Delete old chunks if re-analyzing
+      await supabase.from("document_chunks").delete().eq("document_id", documentId);
+
+      const CHUNK_SIZE = 1000;
+      const CHUNK_OVERLAP = 200;
+      const chunks: string[] = [];
+
+      // Split text into overlapping chunks
+      let start = 0;
+      while (start < textContent.length) {
+        const end = Math.min(start + CHUNK_SIZE, textContent.length);
+        const chunk = textContent.slice(start, end).trim();
+        if (chunk.length > 50) { // skip very short fragments
+          chunks.push(chunk);
+        }
+        if (end >= textContent.length) break;
+        start += CHUNK_SIZE - CHUNK_OVERLAP;
+      }
+
+      console.log(`Chunking: ${chunks.length} chunks from ${textContent.length} chars`);
+
+      if (chunks.length > 0) {
+        // Generate embeddings in batches of 8
+        const BATCH_SIZE = 8;
+        const allRows: { document_id: string; user_id: string; chunk_index: number; content: string; embedding: string }[] = [];
+
+        for (let batchStart = 0; batchStart < chunks.length; batchStart += BATCH_SIZE) {
+          const batch = chunks.slice(batchStart, batchStart + BATCH_SIZE);
+          const embeddingPromises = batch.map(async (chunk, idxInBatch) => {
+            const globalIdx = batchStart + idxInBatch;
+            try {
+              const embRes = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent?key=${GEMINI_API_KEY}`,
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    model: "models/text-embedding-004",
+                    content: { parts: [{ text: chunk }] },
+                  }),
+                }
+              );
+              if (!embRes.ok) {
+                console.error(`Embedding failed for chunk ${globalIdx}:`, embRes.status);
+                return null;
+              }
+              const embData = await embRes.json();
+              const values = embData?.embedding?.values;
+              if (!values || values.length === 0) return null;
+              return {
+                document_id: documentId,
+                user_id: doc.user_id,
+                chunk_index: globalIdx,
+                content: chunk,
+                embedding: `[${values.join(",")}]`,
+              };
+            } catch (e) {
+              console.error(`Embedding error chunk ${globalIdx}:`, e);
+              return null;
+            }
+          });
+
+          const results = await Promise.all(embeddingPromises);
+          results.forEach((r) => { if (r) allRows.push(r); });
+        }
+
+        if (allRows.length > 0) {
+          const { error: chunkErr } = await supabase.from("document_chunks").insert(allRows);
+          if (chunkErr) console.error("Chunk insert error:", chunkErr);
+          else console.log(`Inserted ${allRows.length} chunks with embeddings`);
+        }
+      }
+    } catch (chunkError) {
+      // Non-fatal: log but don't fail the whole analysis
+      console.error("Chunking/embedding error (non-fatal):", chunkError);
+    }
+

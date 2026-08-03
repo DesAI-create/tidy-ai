@@ -1,0 +1,7 @@
+project_id = "iwimlxdhdyywsstkfudx"
+
+[functions.analyze-document]
+verify_jwt = false
+
+[functions.search-documents]
+verify_jwt = false
