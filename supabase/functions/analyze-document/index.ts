@@ -1,12 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import JSZip from "https://esm.sh/jszip@3.10.1";
 import { encodeBase64 } from "jsr:@std/encoding/base64";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
+import { corsHeaders } from "../_shared/cors.ts";
+import { createServiceClient } from "../_shared/supabase-client.ts";
 
 // Extract text from DOCX (Office Open XML)
 async function extractDocxText(data: ArrayBuffer): Promise<string> {
@@ -231,9 +227,7 @@ serve(async (req) => {
     documentId = json.documentId;
     if (!documentId) throw new Error("documentId is required");
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    const supabase = createServiceClient();
 
     // Update status to processing
     await supabase.from("documents").update({ processing_status: "processing" }).eq("id", documentId);
@@ -455,7 +449,7 @@ Si le contenu est insuffisant, génère des métadonnées basées sur le nom du 
     
     if (documentId) {
       try {
-        const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+        const supabase = createServiceClient();
         await supabase.from("documents").update({
           processing_status: "failed",
           error_message: error instanceof Error ? error.message : "Unknown error",
