@@ -66,8 +66,6 @@ import { cn } from "@/lib/utils";
 import { formatDistanceToNow } from "date-fns";
 import { fr } from "date-fns/locale";
 
-type PendingMessage = { role: "user" | "assistant"; content: string };
-
 export default function Chat() {
   const { threadId } = useParams<{ threadId: string }>();
   const navigate = useNavigate();

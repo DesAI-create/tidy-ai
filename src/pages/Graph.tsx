@@ -339,7 +339,7 @@ export default function Graph() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            ref={svgRef as any}
+            ref={svgRef}
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
             className="w-full max-w-[1200px] aspect-[3/2] max-h-[80vh] cursor-grab active:cursor-grabbing touch-none z-10 drop-shadow-2xl"
             onPointerMove={onPointerMove}

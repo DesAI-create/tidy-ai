@@ -92,11 +92,6 @@ async function extractPptxText(data: ArrayBuffer): Promise<string> {
   return slides.join("\n\n---\n\n").trim();
 }
 
-// Extract text from CSV
-function extractCsvText(text: string): string {
-  return text; // CSV is already text
-}
-
 // Use AI to extract text from PDF via Gemini Vision
 async function extractPdfTextViaAI(data: ArrayBuffer, filename: string, apiKey: string): Promise<string> {
   const uint8 = new Uint8Array(data);

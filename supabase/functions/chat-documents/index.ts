@@ -152,7 +152,7 @@ serve(async (req) => {
                 .select("source_document_id, target_document_id, relation_label")
                 .or(`source_document_id.in.(${topDocIds.join(",")}),target_document_id.in.(${topDocIds.join(",")})`);
               const linkedIds = new Set<string>();
-              (linkRows || []).forEach((l: any) => {
+              (linkRows || []).forEach((l: { source_document_id: string; target_document_id: string; relation_label: string }) => {
                 const other = topDocIds.includes(l.source_document_id) ? l.target_document_id : l.source_document_id;
                 if (!topDocIds.includes(other)) linkedIds.add(other);
               });
@@ -232,7 +232,7 @@ serve(async (req) => {
                 .select("source_document_id, target_document_id, relation_label")
                 .or(`source_document_id.in.(${topIds.join(",")}),target_document_id.in.(${topIds.join(",")})`);
               const linkedIds = new Set<string>();
-              (linkRows || []).forEach((l: any) => {
+              (linkRows || []).forEach((l: { source_document_id: string; target_document_id: string; relation_label: string }) => {
                 const other = topIds.includes(l.source_document_id) ? l.target_document_id : l.source_document_id;
                 if (!topIds.includes(other)) linkedIds.add(other);
               });

@@ -37,7 +37,7 @@ export function useDocumentLinks(documentId: string | undefined) {
         .from("documents")
         .select("id, original_filename, category, summary")
         .in("id", otherIds);
-      const map = new Map((docs || []).map((d: any) => [d.id, d]));
+      const map = new Map((docs || []).map((d: LinkedDocument) => [d.id, d]));
       return links
         .map((l) => {
           const otherId = l.source_document_id === documentId ? l.target_document_id : l.source_document_id;

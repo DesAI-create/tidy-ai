@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Upload, Search, FolderOpen, Bot, Shield, Sparkles } from "lucide-react";
+import { Upload, Search, FolderOpen, Bot, Shield, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 

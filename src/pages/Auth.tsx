@@ -30,8 +30,8 @@ const Auth = () => {
         if (error) throw error;
         toast.success("Inscription réussie ! Vérifiez votre email pour confirmer votre compte.");
       }
-    } catch (error: any) {
-      toast.error(error.message);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Une erreur est survenue");
     } finally {
       setLoading(false);
     }

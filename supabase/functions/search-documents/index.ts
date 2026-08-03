@@ -6,6 +6,16 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+interface DocumentRow {
+  id: string;
+  original_filename: string;
+  category: string;
+  summary: string;
+  keywords: string[];
+  content_text: string;
+  processing_status: string;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -55,7 +65,7 @@ serve(async (req) => {
     const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY");
     if (!GEMINI_API_KEY) throw new Error("GEMINI_API_KEY not configured");
 
-    let results: any[] = [];
+    let results: (DocumentRow & { relevance_score: number })[] = [];
     let contentContext = "";
     let sources: { index: number; filename: string; id: string }[] = [];
     let vectorHit = false;
@@ -111,7 +121,7 @@ serve(async (req) => {
               .select("source_document_id, target_document_id, relation_label")
               .or(`source_document_id.in.(${topDocIds.join(",")}),target_document_id.in.(${topDocIds.join(",")})`);
             const linkedIds = new Set<string>();
-            (linkRows || []).forEach((l: any) => {
+            (linkRows || []).forEach((l: { source_document_id: string; target_document_id: string; relation_label: string }) => {
               const other = topDocIds.includes(l.source_document_id) ? l.target_document_id : l.source_document_id;
               if (!topDocIds.includes(other)) linkedIds.add(other);
             });

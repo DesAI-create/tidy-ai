@@ -1,4 +1,4 @@
-import { Home, FolderOpen, MessageSquare, Plug, Settings, Network, Database } from "lucide-react";
+import { Home, FolderOpen, MessageSquare, Settings, Network, Database } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
