@@ -19,6 +19,9 @@ interface Node {
   vx: number;
   vy: number;
   linked: boolean;
+  wanderAngle: number;
+  pulsePhase: number;
+  pulseDuration: number;
 }
 
 interface Edge {
@@ -34,6 +37,8 @@ interface Particle {
   vy: number;
   size: number;
   opacity: number;
+  twinklePhase: number;
+  twinkleSpeed: number;
 }
 
 export default function Graph() {
@@ -77,7 +82,7 @@ export default function Graph() {
       const r = 180 + (i % 3) * 60;
       
       const existing = nodesRef.current.find(n => n.id === d.id);
-      
+
       return {
         id: d.id,
         doc: d,
@@ -86,6 +91,9 @@ export default function Graph() {
         vx: existing ? existing.vx : 0,
         vy: existing ? existing.vy : 0,
         linked: linkedIds.has(d.id),
+        wanderAngle: existing ? existing.wanderAngle : Math.random() * Math.PI * 2,
+        pulsePhase: existing ? existing.pulsePhase : Math.random() * 3,
+        pulseDuration: existing ? existing.pulseDuration : 2.4 + Math.random() * 1.8,
       };
     });
 
@@ -113,7 +121,9 @@ export default function Graph() {
           vx: (Math.random() - 0.5) * 0.3,
           vy: (Math.random() - 0.5) * 0.3,
           size: Math.random() * 2 + 0.5,
-          opacity: Math.random() * 0.5 + 0.2
+          opacity: Math.random() * 0.5 + 0.2,
+          twinklePhase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.02 + Math.random() * 0.03,
         });
       }
       particlesRef.current = newParticles;
@@ -185,16 +195,17 @@ export default function Graph() {
           b.vy -= fy;
         });
 
-        // 3. Gravité + dérive + amortissement
+        // 3. Gravité + dérive organique ("wander") + amortissement
         ns.forEach((n) => {
-          n.vx += (cx - n.x) * 0.0015;
-          n.vy += (cy - n.y) * 0.0015;
+          n.vx += (cx - n.x) * 0.0012;
+          n.vy += (cy - n.y) * 0.0012;
 
-          n.vx += (Math.random() - 0.5) * 0.35;
-          n.vy += (Math.random() - 0.5) * 0.35;
+          n.wanderAngle += (Math.random() - 0.5) * 0.5;
+          n.vx += Math.cos(n.wanderAngle) * 0.14;
+          n.vy += Math.sin(n.wanderAngle) * 0.14;
 
-          n.vx *= 0.94;
-          n.vy *= 0.94;
+          n.vx *= 0.96;
+          n.vy *= 0.96;
 
           if (n.id !== dragId) {
             n.x += n.vx;
@@ -233,20 +244,22 @@ export default function Graph() {
             }
           }
 
-          // Draw particles
+          // Draw particles (with a gentle twinkle so the field feels alive)
           ps.forEach((p) => {
             p.x += p.vx;
             p.y += p.vy;
+            p.twinklePhase += p.twinkleSpeed;
 
             if (p.x < 0 || p.x > WIDTH) p.vx *= -1;
             if (p.y < 0 || p.y > HEIGHT) p.vy *= -1;
-            
+
             p.x = Math.max(0, Math.min(WIDTH, p.x));
             p.y = Math.max(0, Math.min(HEIGHT, p.y));
 
+            const twinkle = 0.55 + 0.45 * Math.sin(p.twinklePhase);
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(180, 200, 255, ${p.opacity})`;
+            ctx.fillStyle = `rgba(180, 200, 255, ${p.opacity * twinkle})`;
             ctx.fill();
           });
         }
@@ -375,12 +388,16 @@ export default function Graph() {
                   stroke-dasharray: 6 6;
                   animation: flowAnim 1s linear infinite;
                 }
+                .edge-flow-subtle {
+                  stroke-dasharray: 3 9;
+                  animation: flowAnim 3.5s linear infinite;
+                }
                 .node-pulse {
                   animation: pulseNode 3s infinite alternate ease-in-out;
                 }
                 @keyframes pulseNode {
                   0% { filter: brightness(1); }
-                  100% { filter: brightness(1.2); }
+                  100% { filter: brightness(1.25); }
                 }
               `}
             </style>
@@ -394,12 +411,22 @@ export default function Graph() {
               const highlight = hoverId && (hoverId === e.source || hoverId === e.target);
               const linkedBoth = a.linked && b.linked;
 
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+              const curve = (i % 2 === 0 ? 1 : -1) * Math.min(30, dist * 0.15);
+              const nx = -dy / dist;
+              const ny = dx / dist;
+              const midX = (a.x + b.x) / 2 + nx * curve;
+              const midY = (a.y + b.y) / 2 + ny * curve;
+              const pathD = `M ${a.x} ${a.y} Q ${midX} ${midY} ${b.x} ${b.y}`;
+
               return (
                 <g key={i} className="transition-opacity duration-300" opacity={hoverId && !highlight ? 0.2 : 1}>
                   {highlight && (
-                    <line
-                      x1={a.x} y1={a.y}
-                      x2={b.x} y2={b.y}
+                    <path
+                      d={pathD}
+                      fill="none"
                       stroke="hsl(var(--primary))"
                       strokeOpacity={0.3}
                       strokeWidth={6}
@@ -407,14 +434,19 @@ export default function Graph() {
                       className="pointer-events-none"
                     />
                   )}
-                  <line
-                    x1={a.x} y1={a.y}
-                    x2={b.x} y2={b.y}
+                  <path
+                    d={pathD}
+                    fill="none"
                     stroke={highlight ? "hsl(var(--primary))" : linkedBoth ? "hsl(var(--primary))" : "hsl(var(--border))"}
                     strokeOpacity={highlight ? 1 : linkedBoth ? 0.4 : 0.25}
                     strokeWidth={highlight ? 2.5 : 1.5}
-                    className={highlight ? "edge-flow" : ""}
+                    className={highlight ? "edge-flow" : linkedBoth ? "edge-flow-subtle" : ""}
                   />
+                  {linkedBoth && (
+                    <circle r={highlight ? 3 : 2} fill="hsl(var(--primary))" opacity={highlight ? 0.9 : 0.5}>
+                      <animateMotion dur={`${3 + (i % 3)}s`} repeatCount="indefinite" path={pathD} />
+                    </circle>
+                  )}
                   {highlight && e.label && (
                     <g className="pointer-events-none">
                       <rect
@@ -457,12 +489,32 @@ export default function Graph() {
               return (
                 <g
                   key={n.id}
-                  transform={`translate(${n.x}, ${n.y})`}
-                  className={`cursor-pointer transition-all duration-300 ${n.linked && !dragId ? 'node-pulse' : ''}`}
-                  style={{ 
-                    transformOrigin: "center", 
-                    transform: isHover ? `translate(${n.x}px, ${n.y}px) scale(1.15)` : `translate(${n.x}px, ${n.y}px)`,
-                    opacity: isFaded ? 0.2 : 1
+                  // Position lives ONLY in this SVG `transform` attribute
+                  // (same viewBox units the edges use for a.x/a.y/b.x/b.y) -
+                  // no more duplicate CSS `style.transform`. Hover-scale is
+                  // folded in here too: it composes after the translate, so
+                  // it scales around the node's own center, no
+                  // transform-origin needed.
+                  //
+                  // Critically, `transform` must NOT be in the CSS
+                  // transition list below: the physics loop changes this
+                  // attribute every animation frame (~16ms), and a CSS
+                  // transition on it makes the browser continuously ease
+                  // toward each new target instead of snapping to it - the
+                  // node's PAINTED position then perpetually lags behind
+                  // its true x/y while it's moving, even though the
+                  // attribute itself (and the edges, which read a.x/a.y
+                  // directly with no transition at all) are always exactly
+                  // correct. That lag is what looked like the edge
+                  // "detaching" from the node during movement. Only
+                  // `opacity` transitions here (safe - it's not driven by
+                  // the per-frame physics loop).
+                  transform={`translate(${n.x}, ${n.y})${isHover ? " scale(1.15)" : ""}`}
+                  className={`cursor-pointer transition-opacity duration-300 ${!dragId ? 'node-pulse' : ''}`}
+                  style={{
+                    opacity: isFaded ? 0.2 : 1,
+                    animationDelay: `${n.pulsePhase}s`,
+                    animationDuration: `${n.pulseDuration}s`,
                   }}
                   onPointerDown={(ev) => {
                     (ev.target as Element).setPointerCapture?.(ev.pointerId);
