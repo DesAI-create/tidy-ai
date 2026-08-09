@@ -1,8 +1,10 @@
-import { X, Download, Trash2, Calendar, User, DollarSign, Tag, FileText, Loader2, Link2, Plus } from "lucide-react";
+import { X, Download, Trash2, Calendar, User, DollarSign, Tag, FileText, Loader2, Link2, Plus, Table2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Document, useDeleteDocument, useDocuments } from "@/hooks/useDocuments";
 import { useDocumentLinks, useCreateDocumentLink, useDeleteDocumentLink } from "@/hooks/useDocumentLinks";
+import { useCreateQuerySession } from "@/hooks/useExcelQuery";
 import { getFileConfig, formatFileSize, formatDate, getCategoryColor } from "@/lib/file-utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,21 +12,33 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 
+const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+const CSV_MIME = "text/csv";
+const ANALYZABLE_MIME_TYPES = [XLSX_MIME, CSV_MIME];
+
 interface DocumentDetailsProps {
   doc: Document | null;
   onClose: () => void;
 }
 
 export function DocumentDetails({ doc, onClose }: DocumentDetailsProps) {
+  const navigate = useNavigate();
   const deleteMutation = useDeleteDocument();
   const { data: links = [] } = useDocumentLinks(doc?.id);
   const { data: allDocs = [] } = useDocuments();
   const createLink = useCreateDocumentLink();
   const deleteLink = useDeleteDocumentLink();
+  const createQuerySession = useCreateQuerySession();
   const [targetId, setTargetId] = useState<string>("");
   const [label, setLabel] = useState<string>("");
 
   if (!doc) return null;
+
+  const handleAnalyze = async () => {
+    const session = await createQuerySession.mutateAsync(doc.id);
+    onClose();
+    navigate(`/query-excel/${session.id}`);
+  };
 
   const fileConfig = getFileConfig(doc.file_type);
   const FileIcon = fileConfig.icon;
@@ -220,6 +234,16 @@ export function DocumentDetails({ doc, onClose }: DocumentDetailsProps) {
 
           {/* Actions */}
           <div className="flex gap-3 mt-6 pt-4 border-t border-border">
+            {ANALYZABLE_MIME_TYPES.includes(doc.file_type) && (
+              <Button
+                onClick={handleAnalyze}
+                disabled={createQuerySession.isPending}
+                variant="outline"
+                className="flex-1"
+              >
+                <Table2 size={16} className="mr-2" /> Analyser
+              </Button>
+            )}
             <Button onClick={handleDownload} className="gradient-bg text-primary-foreground border-0 flex-1">
               <Download size={16} className="mr-2" /> Télécharger
             </Button>

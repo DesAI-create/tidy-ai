@@ -1,10 +1,11 @@
-import { Home, FolderOpen, MessageSquare, Settings, Network, Database } from "lucide-react";
+import { Home, FolderOpen, MessageSquare, Settings, Network, Database, Table2 } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { to: "/", icon: Home, label: "Accueil" },
   { to: "/documents", icon: FolderOpen, label: "Documents" },
+  { to: "/query-excel", icon: Table2, label: "Analyse" },
   { to: "/sources", icon: Database, label: "Sources" },
   { to: "/chat", icon: MessageSquare, label: "Chat" },
   { to: "/graph", icon: Network, label: "Graphe" },

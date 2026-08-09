@@ -1,19 +1,24 @@
 import { motion } from "framer-motion";
-import { Download, Eye, Loader2 } from "lucide-react";
+import { Download, Eye, Loader2, Table2 } from "lucide-react";
 import { Document } from "@/hooks/useDocuments";
 import { getFileConfig, formatFileSize, formatDate, getCategoryColor } from "@/lib/file-utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
+const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+const CSV_MIME = "text/csv";
+const ANALYZABLE_MIME_TYPES = [XLSX_MIME, CSV_MIME];
+
 interface DocumentCardProps {
   doc: Document;
   index: number;
   onViewDetails: (doc: Document) => void;
+  onAnalyze?: (doc: Document) => void;
   relevanceScore?: number;
 }
 
-export function DocumentCard({ doc, index, onViewDetails, relevanceScore }: DocumentCardProps) {
+export function DocumentCard({ doc, index, onViewDetails, onAnalyze, relevanceScore }: DocumentCardProps) {
   const fileConfig = getFileConfig(doc.file_type);
   const FileIcon = fileConfig.icon;
 
@@ -69,6 +74,17 @@ export function DocumentCard({ doc, index, onViewDetails, relevanceScore }: Docu
           <span className="text-xs text-muted-foreground">{formatDate(doc.upload_date)}</span>
           <span className="text-xs text-muted-foreground">{formatFileSize(doc.file_size)}</span>
           <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            {onAnalyze && ANALYZABLE_MIME_TYPES.includes(doc.file_type) && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8"
+                title="Analyser"
+                onClick={(e) => { e.stopPropagation(); onAnalyze(doc); }}
+              >
+                <Table2 size={14} />
+              </Button>
+            )}
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => onViewDetails(doc)}>
               <Eye size={14} />
             </Button>

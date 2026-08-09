@@ -1,8 +1,9 @@
 import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Filter, X } from "lucide-react";
 import { useDocuments, type Document } from "@/hooks/useDocuments";
+import { useCreateQuerySession } from "@/hooks/useExcelQuery";
 import { DocumentCard } from "@/components/DocumentCard";
 import { DocumentDetails } from "@/components/DocumentDetails";
 import { Button } from "@/components/ui/button";
@@ -35,8 +36,15 @@ const FILE_TYPES = Object.entries(FILE_TYPE_CONFIG).map(([mime, config]) => ({
 }));
 
 const Documents = () => {
+  const navigate = useNavigate();
   const { data: documents, isLoading } = useDocuments();
+  const createQuerySession = useCreateQuerySession();
   const [selectedDoc, setSelectedDoc] = useState<Document | null>(null);
+
+  const handleAnalyze = async (doc: Document) => {
+    const session = await createQuerySession.mutateAsync(doc.id);
+    navigate(`/query-excel/${session.id}`);
+  };
 
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [fileTypeFilter, setFileTypeFilter] = useState<string>("all");
@@ -213,7 +221,7 @@ const Documents = () => {
         ) : (
           <div className="space-y-3">
             {filtered.map((doc, i) => (
-              <DocumentCard key={doc.id} doc={doc} index={i} onViewDetails={setSelectedDoc} />
+              <DocumentCard key={doc.id} doc={doc} index={i} onViewDetails={setSelectedDoc} onAnalyze={handleAnalyze} />
             ))}
           </div>
         )}
