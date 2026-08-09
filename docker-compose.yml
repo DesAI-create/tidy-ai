@@ -1,0 +1,25 @@
+services:
+  excel-sandbox:
+    build: ./excel-sandbox-service
+    ports:
+      - "8000:8000"
+    environment:
+      - SANDBOX_SHARED_SECRET=${SANDBOX_SHARED_SECRET}
+      - CHECKPOINT_TTL_HOURS=24
+      - EXEC_TIMEOUT_SECONDS=10
+    # Memory is bounded at the container level (cgroup), not via RLIMIT_AS in
+    # the sandboxed subprocess - see sandbox_exec.py's _limit_resources
+    # docstring for why RLIMIT_AS livelocks CPython's allocator under
+    # pandas/numpy imports instead of failing cleanly. The kernel OOM-kills
+    # the container's cgroup on breach instead, which is a clean failure.
+    mem_limit: 512m
+    volumes:
+      - sandbox-checkpoints:/data/checkpoints
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/v1/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  sandbox-checkpoints:
