@@ -122,7 +122,14 @@ export async function embedQuery(apiKey: string, text: string): Promise<number[]
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model: "models/gemini-embedding-2", content: { parts: [{ text }] } }),
+        // outputDimensionality: 768 must match document_chunks.embedding's
+        // vector(768) type and how analyze-document embeds chunks - the
+        // model defaults to 3072 dims, which silently broke every insert.
+        body: JSON.stringify({
+          model: "models/gemini-embedding-2",
+          content: { parts: [{ text }] },
+          outputDimensionality: 768,
+        }),
       }
     );
     if (!res.ok) return null;

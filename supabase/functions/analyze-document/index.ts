@@ -386,6 +386,11 @@ Si le contenu est insuffisant, génère des métadonnées basées sur le nom du 
                     body: JSON.stringify({
                       model: "models/gemini-embedding-2",
                       content: { parts: [{ text: chunk }] },
+                      // gemini-embedding-2 defaults to 3072 dims; document_chunks.embedding
+                      // is vector(768) (see 20260707230000_vector_chunks.sql). Without this,
+                      // the insert below fails on every chunk with a dimension mismatch,
+                      // silently swallowed by the non-fatal catch around this whole block.
+                      outputDimensionality: 768,
                     }),
                   }
                 );

@@ -110,6 +110,10 @@ serve(async (req) => {
             body: JSON.stringify({
               model: "models/gemini-embedding-2",
               content: { parts: [{ text: lastUserMsg }] },
+              // Must match the 768 dims used when embedding chunks in
+              // analyze-document, or match_chunks compares vectors of
+              // different shapes and fails.
+              outputDimensionality: 768,
             }),
           }
         );
