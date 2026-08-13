@@ -348,6 +348,15 @@ Si le contenu est insuffisant, génère des métadonnées basées sur le nom du 
     })();
 
     const embeddingsPromise = (async () => {
+      // Tracked explicitly and written to documents.chunking_status/chunk_count/
+      // chunking_error at the end (see 20260812000000_chunking_status.sql) - this
+      // step used to fail completely silently (e.g. a transient Gemini rate limit
+      // during a batch re-analysis left a document's chunk_count at 0 with no
+      // trace anywhere), which cost real debugging time to track down by hand.
+      let expectedChunks = 0;
+      let insertedChunks = 0;
+      let statusError: string | null = null;
+
       try {
         await supabase.from("document_chunks").delete().eq("document_id", documentId);
 
@@ -365,6 +374,7 @@ Si le contenu est insuffisant, génère des métadonnées basées sur le nom du 
           if (end >= textContent.length) break;
           start += CHUNK_SIZE - CHUNK_OVERLAP;
         }
+        expectedChunks = chunks.length;
 
         console.log(`Chunking: ${chunks.length} chunks from ${textContent.length} chars`);
 
@@ -372,6 +382,7 @@ Si le contenu est insuffisant, génère des métadonnées basées sur le nom du 
           // Generate embeddings in batches of 20
           const BATCH_SIZE = 20;
           const allRows: { document_id: string; user_id: string; chunk_index: number; content: string; embedding: string }[] = [];
+          const failedIndexes: number[] = [];
 
           for (let batchStart = 0; batchStart < chunks.length; batchStart += BATCH_SIZE) {
             const batch = chunks.slice(batchStart, batchStart + BATCH_SIZE);
@@ -396,11 +407,15 @@ Si le contenu est insuffisant, génère des métadonnées basées sur le nom du 
                 );
                 if (!embRes.ok) {
                   console.error(`Embedding failed for chunk ${globalIdx}:`, embRes.status);
+                  failedIndexes.push(globalIdx);
                   return null;
                 }
                 const embData = await embRes.json();
                 const values = embData?.embedding?.values;
-                if (!values || values.length === 0) return null;
+                if (!values || values.length === 0) {
+                  failedIndexes.push(globalIdx);
+                  return null;
+                }
                 return {
                   document_id: documentId,
                   user_id: doc.user_id,
@@ -410,6 +425,7 @@ Si le contenu est insuffisant, génère des métadonnées basées sur le nom du 
                 };
               } catch (e) {
                 console.error(`Embedding error chunk ${globalIdx}:`, e);
+                failedIndexes.push(globalIdx);
                 return null;
               }
             });
@@ -420,14 +436,33 @@ Si le contenu est insuffisant, génère des métadonnées basées sur le nom du 
 
           if (allRows.length > 0) {
             const { error: chunkErr } = await supabase.from("document_chunks").insert(allRows);
-            if (chunkErr) console.error("Chunk insert error:", chunkErr);
-            else console.log(`Inserted ${allRows.length} chunks with embeddings`);
+            if (chunkErr) {
+              statusError = `Échec de l'insertion des chunks : ${chunkErr.message}`;
+              console.error("Chunk insert error:", chunkErr);
+            } else {
+              insertedChunks = allRows.length;
+              console.log(`Inserted ${allRows.length} chunks with embeddings`);
+            }
+          } else if (failedIndexes.length > 0) {
+            statusError = `Les ${failedIndexes.length} appel(s) d'embedding ont tous échoué`;
           }
         }
       } catch (chunkError) {
         // Non-fatal: log but don't fail the whole analysis
+        statusError = chunkError instanceof Error ? chunkError.message : String(chunkError);
         console.error("Chunking/embedding error (non-fatal):", chunkError);
       }
+
+      const chunkingStatus: "completed" | "partial" | "failed" =
+        statusError && insertedChunks === 0 ? "failed" :
+        insertedChunks > 0 && insertedChunks < expectedChunks ? "partial" :
+        "completed";
+
+      await supabase.from("documents").update({
+        chunk_count: insertedChunks,
+        chunking_status: chunkingStatus,
+        chunking_error: statusError,
+      }).eq("id", documentId);
     })();
 
     // Await both operations concurrently

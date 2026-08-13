@@ -1,5 +1,25 @@
 [
-  { "id": "q1", "text": "REMPLACER : reformulation naturelle d'une question typique (paraphrase, synonymes)" },
-  { "id": "q2", "text": "REMPLACER : requête à référence/mot-clé exact (code équipement, numéro de bon de travail)" },
-  { "id": "q3", "text": "REMPLACER : requête mixte (mot-clé exact + formulation naturelle)" }
+  { "id": "titre-1", "text": "MEMOIRE DE FIN DE CYCLE" },
+  { "id": "titre-2", "text": "Suivis Congés 2026 (3)" },
+  { "id": "titre-3", "text": "Scorpionn2" },
+  { "id": "titre-4", "text": "DA1" },
+
+  { "id": "paraphrase-1", "text": "un projet d'étudiant qui propose de construire un outil pour ce sujet" },
+  { "id": "paraphrase-2", "text": "présentation d'un travail universitaire visant à créer une solution" },
+  { "id": "paraphrase-3", "text": "comment repérer les activités suspectes dans les transactions" },
+  { "id": "paraphrase-4", "text": "comment surveiller le bon fonctionnement du système en continu" },
+  { "id": "paraphrase-5", "text": "comment être en règle avec les autorités financières de la sous-région" },
+  { "id": "paraphrase-6", "text": "comment éviter de pénaliser des utilisateurs honnêtes par erreur" },
+  { "id": "paraphrase-7", "text": "comment éviter que le service s'arrête, même la nuit" },
+
+  { "id": "exact-1", "text": "GENIUS PAY" },
+  { "id": "exact-2", "text": "Instruction N°001-01-2024 BCEAO" },
+  { "id": "exact-3", "text": "LCB-FT" },
+  { "id": "exact-4", "text": "Random Forest" },
+  { "id": "exact-5", "text": "MTTR" },
+
+  { "id": "mixte-1", "text": "GENIUS PAY comment ils s'assurent que le système ne tombe jamais en panne" },
+  { "id": "mixte-2", "text": "comment les LLM aident à expliquer les alertes techniques aux équipes" },
+  { "id": "mixte-3", "text": "les risques d'arnaques liés à Mobile Money en Côte d'Ivoire" },
+  { "id": "mixte-4", "text": "quel outil sert à centraliser et indexer les journaux d'événements" }
 ]
