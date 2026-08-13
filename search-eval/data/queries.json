@@ -1,0 +1,5 @@
+[
+  { "id": "q1", "text": "REMPLACER : reformulation naturelle d'une question typique (paraphrase, synonymes)" },
+  { "id": "q2", "text": "REMPLACER : requête à référence/mot-clé exact (code équipement, numéro de bon de travail)" },
+  { "id": "q3", "text": "REMPLACER : requête mixte (mot-clé exact + formulation naturelle)" }
+]
