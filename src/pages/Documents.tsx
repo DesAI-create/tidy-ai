@@ -1,8 +1,8 @@
 import { useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Filter, X } from "lucide-react";
-import { useDocuments, type Document } from "@/hooks/useDocuments";
+import { ArrowLeft, Filter, X, AlertTriangle, Loader2 } from "lucide-react";
+import { useDocuments, useVerifyAllChunking, type Document } from "@/hooks/useDocuments";
 import { useCreateQuerySession } from "@/hooks/useExcelQuery";
 import { DocumentCard } from "@/components/DocumentCard";
 import { DocumentDetails } from "@/components/DocumentDetails";
@@ -39,7 +39,13 @@ const Documents = () => {
   const navigate = useNavigate();
   const { data: documents, isLoading } = useDocuments();
   const createQuerySession = useCreateQuerySession();
+  const verifyChunking = useVerifyAllChunking();
   const [selectedDoc, setSelectedDoc] = useState<Document | null>(null);
+
+  const chunkingProblems = useMemo(
+    () => (documents ?? []).filter((d) => d.chunking_status !== "completed"),
+    [documents]
+  );
 
   const handleAnalyze = async (doc: Document) => {
     const session = await createQuerySession.mutateAsync(doc.id);
@@ -102,6 +108,28 @@ const Documents = () => {
 
       {/* Filters + List */}
       <div className="max-w-5xl mx-auto px-4 -mt-8 pb-16 space-y-6">
+        {/* Chunking health banner */}
+        {!isLoading && chunkingProblems.length > 0 && (
+          <div className="flex items-center gap-3 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-3">
+            <AlertTriangle size={18} className="text-warning shrink-0" />
+            <p className="text-sm text-warning-foreground flex-1">
+              {chunkingProblems.length} document{chunkingProblems.length > 1 ? "s" : ""} avec un problème d'indexation
+              (recherche sémantique/lexicale incomplète pour {chunkingProblems.length > 1 ? "ces documents" : "ce document"}).
+            </p>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => verifyChunking.mutate(chunkingProblems)}
+              disabled={verifyChunking.isPending}
+            >
+              {verifyChunking.isPending ? (
+                <Loader2 size={14} className="mr-1.5 animate-spin" />
+              ) : null}
+              Vérifier tous les documents
+            </Button>
+          </div>
+        )}
+
         {/* Filters bar */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}

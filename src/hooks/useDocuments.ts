@@ -21,6 +21,9 @@ export interface Document {
   };
   processing_status: "pending" | "processing" | "completed" | "failed";
   error_message?: string;
+  chunk_count: number;
+  chunking_status: "pending" | "completed" | "partial" | "failed";
+  chunking_error: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -128,6 +131,60 @@ export function useDeleteDocument() {
     onError: (error) => {
       toast.error(`Erreur : ${error.message}`);
     },
+  });
+}
+
+// Re-triggers analyze-document for every document whose chunking_status
+// isn't "completed" (see 20260812000000_chunking_status.sql), one at a time
+// with a pause between calls. The pause matters: the original incident this
+// column was built to catch was a Gemini embedding rate limit hit when
+// several documents were re-analyzed back to back - re-running the same
+// failed document alone, after a cooldown, succeeded immediately. Mirrors
+// search-eval/check-chunks.ts --fix, exposed here as an in-app action
+// instead of a CLI-only one.
+const RETRY_DELAY_MS = 5000;
+
+export function useVerifyAllChunking() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (problemDocs: Document[]) => {
+      let fixed = 0;
+      for (let i = 0; i < problemDocs.length; i++) {
+        const doc = problemDocs[i];
+        try {
+          await supabase.functions.invoke("analyze-document", {
+            body: { documentId: doc.id },
+          });
+        } catch (e) {
+          console.error(`Re-analysis failed for ${doc.original_filename}:`, e);
+        }
+        if (i < problemDocs.length - 1) {
+          await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+        }
+      }
+
+      const { data: refreshed, error } = await supabase
+        .from("documents")
+        .select("id, chunking_status")
+        .in("id", problemDocs.map((d) => d.id));
+      if (!error && refreshed) {
+        fixed = refreshed.filter((d) => d.chunking_status === "completed").length;
+      }
+
+      return { checked: problemDocs.length, fixed, stillFailing: problemDocs.length - fixed };
+    },
+    onSuccess: ({ checked, fixed, stillFailing }) => {
+      queryClient.invalidateQueries({ queryKey: ["documents"] });
+      if (checked === 0) {
+        toast.success("Tous les documents sont déjà sains.");
+      } else if (stillFailing === 0) {
+        toast.success(`${fixed} document(s) corrigé(s).`);
+      } else {
+        toast.warning(`${fixed} document(s) corrigé(s), ${stillFailing} encore en échec — réessaie dans quelques minutes.`);
+      }
+    },
+    onError: (error) => toast.error(`Erreur : ${error.message}`),
   });
 }
 

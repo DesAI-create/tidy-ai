@@ -73,7 +73,7 @@ function printReport(docs: DocRow[]): DocRow[] {
 const args = parse(Deno.args) as { fix?: boolean };
 
 const docs = await fetchDocs();
-let problems = printReport(docs);
+const problems = printReport(docs);
 
 if (problems.length === 0) {
   console.log("\nTous les documents ont des chunks sains — prêt pour search-eval.");
