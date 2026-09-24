@@ -1,0 +1,59 @@
+query,semantic,lexical,hybrid_rrf,hybrid_weighted
+GENIUS PAY,0.2000,0.2000,0.2000,0.2000
+Instruction N°001-01-2024,0.2000,0.2000,0.2000,0.2000
+LCB-FT,0.0000,0.2000,0.2000,0.2000
+eiségèse,0.2000,0.2000,0.2000,0.2000
+Gama_Labs,0.2000,0.2000,0.2000,0.2000
+MyCVthèque,0.2000,0.2000,0.2000,0.2000
+CTA,0.2000,0.2000,0.2000,0.2000
+Hero,0.0000,0.2000,0.2000,0.2000
+Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?,0.2000,0.0000,0.2000,0.2000
+Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?,0.2000,0.0000,0.2000,0.2000
+Comment accélérer la remise en service après un incident technique ?,0.2000,0.0000,0.2000,0.2000
+Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?,0.2000,0.0000,0.2000,0.2000
+Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?,0.2000,0.0000,0.2000,0.2000
+Comment rendre les boutons importants plus visibles sur un site trop monochrome ?,0.4000,0.0000,0.4000,0.4000
+Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?,0.2000,0.0000,0.2000,0.2000
+Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?,0.2000,0.0000,0.2000,0.2000
+Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?,0.2000,0.0000,0.2000,0.2000
+Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?,0.2000,0.0000,0.2000,0.2000
+Comment le système détecte-t-il les tentatives de fraude ?,0.2000,0.0000,0.2000,0.2000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",0.2000,0.0000,0.2000,0.2000
+Comment améliorer la page d'accueil du site de l'UPB ?,0.2000,0.0000,0.2000,0.2000
+Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?,0.2000,0.0000,0.2000,0.2000
+Comment bien préparer un sermon ?,0.2000,0.0000,0.2000,0.2000
+Quel est le rôle d'un dirigeant d'église de maison ?,0.2000,0.2000,0.2000,0.2000
+Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?,0.2000,0.0000,0.2000,0.2000
+Quelle est l'expérience professionnelle de ce candidat ?,0.2000,0.0000,0.2000,0.2000
+Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?,0.2000,0.0000,0.2000,0.2000
+Comment interpréter correctement un verset biblique ?,0.2000,0.2000,0.2000,0.2000
+Quelle est l'architecture générale du système de détection de fraude ?,0.2000,0.0000,0.2000,0.2000
+Quelles technologies composent la stack technique du projet ?,0.2000,0.0000,0.2000,0.2000
+Comment les journaux d'événements sont-ils centralisés et indexés ?,0.2000,0.0000,0.2000,0.2000
+Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?,0.2000,0.0000,0.2000,0.2000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",0.2000,0.0000,0.2000,0.2000
+Quelles sections du site nécessitent une refonte selon l'audit ?,0.2000,0.0000,0.2000,0.2000
+Comment améliorer l'espacement et la lisibilité des sections du site ?,0.2000,0.0000,0.2000,0.2000
+Comment le pipeline d'ingestion des logs est-il structuré ?,0.2000,0.0000,0.2000,0.2000
+Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?,0.2000,0.0000,0.2000,0.2000
+Quelles animations sont recommandées pour moderniser le site ?,0.2000,0.0000,0.2000,0.2000
+Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?,0.2000,0.0000,0.2000,0.2000
+Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?,0.2000,0.0000,0.2000,0.2000
+Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?,0.2000,0.0000,0.2000,0.2000
+Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?,0.2000,0.0000,0.2000,0.2000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",0.2000,0.0000,0.2000,0.2000
+Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?,0.2000,0.0000,0.2000,0.2000
+Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?,0.2000,0.2000,0.2000,0.2000
+Dans quelle ville ce candidat souhaite-t-il travailler ?,0.2000,0.0000,0.2000,0.2000
+Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?,0.2000,0.0000,0.2000,0.2000
+Quel est l'objectif principal de cet audit UX/UI ?,0.2000,0.0000,0.2000,0.2000
+Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?,0.2000,0.0000,0.2000,0.2000
+Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?,0.2000,0.0000,0.2000,0.2000
+Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?,0.2000,0.0000,0.2000,0.2000
+En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?,0.2000,0.0000,0.2000,0.2000
+Que recommande l'audit pour la section des témoignages du site ?,0.2000,0.2000,0.2000,0.2000
+sécurité,0.8000,0.2000,0.8000,0.8000
+expérience,0.2000,0.2000,0.2000,0.2000
+Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?,0.4000,0.0000,0.4000,0.4000
+En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?,0.2000,0.0000,0.2000,0.2000
+Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?,0.2000,0.0000,0.2000,0.2000

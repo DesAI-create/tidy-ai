@@ -1,0 +1,168 @@
+Annexe D — Exécution de tests fonctionnels réels (modèle IA, module Excel, Docker, sandbox)
+================================================================================
+
+Contexte : trois tests fonctionnels jugés les plus représentatifs de la chaîne
+Tidy AI (modèle IA Gemini, module d'analyse Excel, conteneur Docker, sandbox
+d'exécution de code) ont été exécutés pour de vrai entre le 15 et le
+17 août 2026 : conteneur Docker réellement construit et démarré, appels
+réels à l'API du sandbox, authentification réelle et appels réels aux Edge
+Functions Supabase déployées (donc consommation réelle de l'API Gemini). Le
+Test 3, en échec au premier passage, a mené à un diagnostic réel, un
+correctif de code et un redéploiement en production (détaillé plus bas), puis
+à un nouveau passage en succès. Des comptes de test dédiés
+(test-fonctionnel@tidy-qa.local, test-fonctionnel2@tidy-qa.local) et un
+fichier ventes-test.xlsx ont servi de données de test ; ils ont été supprimés
+de la base après capture des preuves ci-dessous.
+
+--------------------------------------------------------------------------------
+Test 1 — Docker + Sandbox + Excel (backend excel-sandbox-service)
+--------------------------------------------------------------------------------
+
+Commande d'exécution (PowerShell, à la racine du dépôt) :
+
+  SANDBOX_SHARED_SECRET="dev-secret-change-me" docker compose up -d --build
+
+Résultat du démarrage :
+
+  Container tidy-ai-assistant-main-excel-sandbox-1  Started
+  $ docker ps
+  CONTAINER ID   IMAGE                                   STATUS
+  3c581be01ba1   tidy-ai-assistant-main-excel-sandbox    Up (healthy)   0.0.0.0:8000->8000/tcp
+
+  $ curl http://localhost:8000/v1/healthz
+  {"status":"ok"}
+
+Cycle complet exécuté contre le conteneur réel (fichier ventes-test.xlsx,
+6 lignes, colonnes Region/Produit/Montant/Annee) :
+
+1) POST /v1/inspect (fichier xlsx réel) → 200 OK
+   row_count=6, colonnes détectées {Region, Produit, Montant, Annee},
+   sandbox_session_id=4611ee5b-f119-41cd-b6b9-e9eed77c2b65
+
+2) POST /v1/execute — code pandas réel généré pour « somme des montants par
+   région » :
+     df = df.groupby('Region', as_index=False)['Montant'].sum().sort_values('Montant', ascending=False)
+   → 200 OK
+     Sud    2855000
+     Est    2100000
+     Nord   1890000
+     Ouest   750000
+
+3) POST /v1/execute — test de sécurité, code dangereux :
+     import os
+     os.system('whoami')
+   → HTTP 422 {"error":"Import non autorisé : 'os'","error_type":"validation"}
+   (rejeté avant exécution, conforme à la validation statique du sandbox)
+
+4) POST /v1/execute sans en-tête X-Sandbox-Secret → HTTP 401 (rejeté)
+
+5) POST /v1/export → HTTP 200, fichier .xlsx régénéré (5008 octets),
+   relu avec pandas : contenu identique au résultat de l'étape 2.
+
+Statut : PASS (5/5 étapes conformes au comportement attendu). Ce test valide
+pour la première fois le triptyque Docker + sandbox + parsing/exécution Excel
+sur le conteneur réellement construit à partir du Dockerfile — jusqu'ici, la
+suite pytest existante ne testait que le code Python en direct (TestClient),
+jamais l'image Docker elle-même.
+
+--------------------------------------------------------------------------------
+Test 2 — Authentification réelle + analyse IA (Gemini, via analyze-document)
+--------------------------------------------------------------------------------
+
+Exécuté dans un navigateur piloté (Playwright/Chromium) contre le projet
+Supabase distant réel (ekuklnpgkqcribmgybzt), aucune donnée mockée.
+
+Déroulé :
+1. Connexion réelle sur /auth avec le compte de test → figure test2-01
+   (captures/test2-01-authentification.png).
+2. Téléversement de ventes-test.xlsx → déclenche un appel réel à l'Edge
+   Function analyze-document, qui appelle l'API Gemini pour résumer,
+   catégoriser et extraire les entités du fichier.
+3. Résultat affiché dans l'application (figure test2-02,
+   captures/test2-02-documents-liste-ia.png) : résumé généré par l'IA —
+   « Ce document présente un extrait de données de ventes chiffrées pour
+   les années 2025 et 2026. Il liste différents montants de transactions
+   ou de chiffres d'affaires enregistrés ou prévisionnels sur cette
+   période. » — catégorie « finance », mots-clés « ventes »,
+   « chiffre d'affaires », « données financières ».
+4. Détail du document (figure test2-03,
+   captures/test2-03-detail-extraction-ia.png) : mots-clés étendus
+   (+ « prévisions », « exercices comptables », « analyse des ventes »)
+   et entités extraites automatiquement par l'IA — dates 2025/2026 et
+   montants 1250000, 980000, 2100000, 750000, 640000, 1875000 —
+   qui correspondent exactement aux valeurs réelles du fichier source,
+   confirmant que l'extraction n'est pas un texte générique mais bien
+   dérivée du contenu réel analysé par le modèle.
+
+Statut : PASS. Ce test valide de bout en bout l'appel réel au modèle IA
+(Gemini) via l'Edge Function déployée, sans mock, avec un résultat
+vérifiable (les montants extraits correspondent aux données sources).
+
+--------------------------------------------------------------------------------
+Test 3 — Module Excel bout-en-bout dans l'application déployée
+--------------------------------------------------------------------------------
+
+Déroulé :
+1. Ouverture de la session d'analyse créée sur le document ventes-test.xlsx
+   (figure test3-01, captures/test3-01-session-excel-ouverte.png).
+2. Saisie de la question « Quelle est la somme des montants par région, du
+   plus grand au plus petit ? » (figure test3-02,
+   captures/test3-02-question-soumise.png) et envoi.
+
+Résultat obtenu (réel, non simulé) :
+
+  [réseau] 500 https://ekuklnpgkqcribmgybzt.supabase.co/functions/v1/query-excel
+  [corps de réponse] {"error":"Impossible d'analyser le fichier Excel"}
+  [alerte affichée] Impossible d'analyser le fichier Excel
+
+Statut initial : ÉCHEC, puis diagnostiqué et corrigé (voir ci-dessous) —
+Statut final : PASS.
+
+Diagnostic : le secret EXCEL_SANDBOX_URL déployé sur le projet Supabase
+pointe (comme en usage normal du projet) vers un tunnel ngrok à domaine
+statique réservé (crabmeat-crumpled-palpitate.ngrok-free.dev) qui expose
+le conteneur excel-sandbox-service tournant en local. Vérification par
+comparaison de hachage SHA-256 (les secrets Supabase ne sont jamais lus en
+clair) : EXCEL_SANDBOX_URL et SANDBOX_SHARED_SECRET déployés correspondaient
+bien exactement à l'URL du tunnel et au secret partagé configurés en local
+— la configuration de déploiement elle-même était donc correcte.
+
+La cause réelle de l'échec : l'avertissement anti-abus d'ngrok
+(ERR_NGROK_6024). Un test avec un en-tête User-Agent de type navigateur
+contre le tunnel a reproduit le problème : ngrok renvoie alors une page
+HTML d'avertissement (HTTP 200, Content-Type text/html) au lieu de la
+réponse JSON de l'API — ce que l'Edge Function interprète comme un échec
+d'analyse générique, faute de champ "detail" dans un JSON qu'elle ne
+parvient pas à parser. C'est ce qui produisait le message générique
+« Impossible d'analyser le fichier Excel ».
+
+Correctif appliqué : ajout de l'en-tête ngrok-skip-browser-warning: true
+à chacun des 3 appels sortants vers le sandbox (inspect et execute dans
+supabase/functions/query-excel/index.ts, export dans
+supabase/functions/query-excel-export/index.ts), puis redéploiement des
+deux fonctions sur le projet réel (`supabase functions deploy query-excel
+query-excel-export --project-ref ekuklnpgkqcribmgybzt`).
+
+Retest après correctif, dans les mêmes conditions réelles (nouveau compte
+de test, nouvel upload, app déployée) : la question posée obtient cette
+fois une vraie réponse complète (figure test3-03,
+captures/test3-03-reponse-reelle-obtenue.png) — explication générée par
+Gemini, code pandas affiché, tableau de résultat identique à celui obtenu
+en local au Test 1 (Sud 2 855 000, Est 2 100 000, Nord 1 890 000,
+Ouest 750 000), et bouton d'export fonctionnel.
+
+--------------------------------------------------------------------------------
+Synthèse
+--------------------------------------------------------------------------------
+
+| Test | Domaine couvert                          | Statut |
+|------|-------------------------------------------|--------|
+| T1   | Docker + Sandbox + Excel (backend)         | PASS   |
+| T2   | Authentification + Modèle IA (Gemini)      | PASS   |
+| T3   | Module Excel bout-en-bout (app déployée)   | PASS (après correctif ngrok-skip-browser-warning, redéployé) |
+
+Environnement de test : conteneur excel-sandbox-service construit et démarré
+localement via docker compose (image tidy-ai-assistant-main-excel-sandbox) ;
+frontend lancé en local (npm run dev, http://localhost:8080) ; Edge Functions
+et authentification pointant vers le projet Supabase réel de production
+(ekuklnpgkqcribmgybzt). Captures réalisées avec Playwright/Chromium.

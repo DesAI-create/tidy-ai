@@ -1,0 +1,697 @@
+query,mode,k,precision,recall,ndcg,rr
+"GENIUS PAY",semantic,3,0.3333,1.0000,1.0000,1.0000
+"GENIUS PAY",semantic,5,0.2000,1.0000,1.0000,1.0000
+"GENIUS PAY",semantic,10,0.1000,1.0000,1.0000,1.0000
+"GENIUS PAY",lexical,3,0.3333,1.0000,1.0000,1.0000
+"GENIUS PAY",lexical,5,0.2000,1.0000,1.0000,1.0000
+"GENIUS PAY",lexical,10,0.1000,1.0000,1.0000,1.0000
+"GENIUS PAY",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"GENIUS PAY",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"GENIUS PAY",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"GENIUS PAY",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"GENIUS PAY",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"GENIUS PAY",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Instruction N°001-01-2024",semantic,3,0.3333,1.0000,0.6309,0.5000
+"Instruction N°001-01-2024",semantic,5,0.2000,1.0000,0.6309,0.5000
+"Instruction N°001-01-2024",semantic,10,0.1000,1.0000,0.6309,0.5000
+"Instruction N°001-01-2024",lexical,3,0.3333,1.0000,1.0000,1.0000
+"Instruction N°001-01-2024",lexical,5,0.2000,1.0000,1.0000,1.0000
+"Instruction N°001-01-2024",lexical,10,0.1000,1.0000,1.0000,1.0000
+"Instruction N°001-01-2024",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Instruction N°001-01-2024",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Instruction N°001-01-2024",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Instruction N°001-01-2024",hybrid_weighted,3,0.3333,1.0000,0.6309,0.5000
+"Instruction N°001-01-2024",hybrid_weighted,5,0.2000,1.0000,0.6309,0.5000
+"Instruction N°001-01-2024",hybrid_weighted,10,0.1000,1.0000,0.6309,0.5000
+"LCB-FT",semantic,3,0.0000,0.0000,0.0000,0.0000
+"LCB-FT",semantic,5,0.0000,0.0000,0.0000,0.0000
+"LCB-FT",semantic,10,0.0000,0.0000,0.0000,0.0000
+"LCB-FT",lexical,3,0.3333,1.0000,1.0000,1.0000
+"LCB-FT",lexical,5,0.2000,1.0000,1.0000,1.0000
+"LCB-FT",lexical,10,0.1000,1.0000,1.0000,1.0000
+"LCB-FT",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"LCB-FT",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"LCB-FT",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"LCB-FT",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"LCB-FT",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"LCB-FT",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"eiségèse",semantic,3,0.3333,1.0000,1.0000,1.0000
+"eiségèse",semantic,5,0.2000,1.0000,1.0000,1.0000
+"eiségèse",semantic,10,0.1000,1.0000,1.0000,1.0000
+"eiségèse",lexical,3,0.3333,1.0000,1.0000,1.0000
+"eiségèse",lexical,5,0.2000,1.0000,1.0000,1.0000
+"eiségèse",lexical,10,0.1000,1.0000,1.0000,1.0000
+"eiségèse",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"eiségèse",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"eiségèse",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"eiségèse",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"eiségèse",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"eiségèse",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Gama_Labs",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Gama_Labs",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Gama_Labs",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Gama_Labs",lexical,3,0.3333,1.0000,0.6309,0.5000
+"Gama_Labs",lexical,5,0.2000,1.0000,0.6309,0.5000
+"Gama_Labs",lexical,10,0.1000,1.0000,0.6309,0.5000
+"Gama_Labs",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Gama_Labs",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Gama_Labs",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Gama_Labs",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Gama_Labs",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Gama_Labs",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"MyCVthèque",semantic,3,0.3333,1.0000,1.0000,1.0000
+"MyCVthèque",semantic,5,0.2000,1.0000,1.0000,1.0000
+"MyCVthèque",semantic,10,0.1000,1.0000,1.0000,1.0000
+"MyCVthèque",lexical,3,0.3333,1.0000,1.0000,1.0000
+"MyCVthèque",lexical,5,0.2000,1.0000,1.0000,1.0000
+"MyCVthèque",lexical,10,0.1000,1.0000,1.0000,1.0000
+"MyCVthèque",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"MyCVthèque",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"MyCVthèque",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"MyCVthèque",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"MyCVthèque",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"MyCVthèque",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"CTA",semantic,3,0.3333,1.0000,1.0000,1.0000
+"CTA",semantic,5,0.2000,1.0000,1.0000,1.0000
+"CTA",semantic,10,0.1000,1.0000,1.0000,1.0000
+"CTA",lexical,3,0.3333,1.0000,1.0000,1.0000
+"CTA",lexical,5,0.2000,1.0000,1.0000,1.0000
+"CTA",lexical,10,0.1000,1.0000,1.0000,1.0000
+"CTA",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"CTA",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"CTA",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"CTA",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"CTA",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"CTA",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Hero",semantic,3,0.0000,0.0000,0.0000,0.0000
+"Hero",semantic,5,0.0000,0.0000,0.0000,0.0000
+"Hero",semantic,10,0.0000,0.0000,0.0000,0.0000
+"Hero",lexical,3,0.3333,1.0000,1.0000,1.0000
+"Hero",lexical,5,0.2000,1.0000,1.0000,1.0000
+"Hero",lexical,10,0.1000,1.0000,1.0000,1.0000
+"Hero",hybrid_rrf,3,0.3333,1.0000,0.6309,0.5000
+"Hero",hybrid_rrf,5,0.2000,1.0000,0.6309,0.5000
+"Hero",hybrid_rrf,10,0.1000,1.0000,0.6309,0.5000
+"Hero",hybrid_weighted,3,0.3333,1.0000,0.6309,0.5000
+"Hero",hybrid_weighted,5,0.2000,1.0000,0.6309,0.5000
+"Hero",hybrid_weighted,10,0.1000,1.0000,0.6309,0.5000
+"Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi les anciens systèmes à base de règles bloquent-ils parfois des clients qui ne sont pas frauduleux ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Comment rendre les alertes techniques compréhensibles pour des équipes qui n'ont pas d'expertise en cybersécurité ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Comment accélérer la remise en service après un incident technique ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Comment accélérer la remise en service après un incident technique ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Comment accélérer la remise en service après un incident technique ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Comment accélérer la remise en service après un incident technique ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Comment accélérer la remise en service après un incident technique ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Comment accélérer la remise en service après un incident technique ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Comment accélérer la remise en service après un incident technique ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Comment accélérer la remise en service après un incident technique ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Comment accélérer la remise en service après un incident technique ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Comment accélérer la remise en service après un incident technique ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Comment accélérer la remise en service après un incident technique ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Comment accélérer la remise en service après un incident technique ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quel événement a permis aux chrétiens de pratiquer leur foi librement après des années de répression ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quel est le risque de lire ses propres idées dans un texte biblique plutôt que d'en chercher le sens original ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Comment rendre les boutons importants plus visibles sur un site trop monochrome ?",semantic,3,0.6667,1.0000,1.0000,1.0000
+"Comment rendre les boutons importants plus visibles sur un site trop monochrome ?",semantic,5,0.4000,1.0000,1.0000,1.0000
+"Comment rendre les boutons importants plus visibles sur un site trop monochrome ?",semantic,10,0.2000,1.0000,1.0000,1.0000
+"Comment rendre les boutons importants plus visibles sur un site trop monochrome ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Comment rendre les boutons importants plus visibles sur un site trop monochrome ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Comment rendre les boutons importants plus visibles sur un site trop monochrome ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Comment rendre les boutons importants plus visibles sur un site trop monochrome ?",hybrid_rrf,3,0.6667,1.0000,1.0000,1.0000
+"Comment rendre les boutons importants plus visibles sur un site trop monochrome ?",hybrid_rrf,5,0.4000,1.0000,1.0000,1.0000
+"Comment rendre les boutons importants plus visibles sur un site trop monochrome ?",hybrid_rrf,10,0.2000,1.0000,1.0000,1.0000
+"Comment rendre les boutons importants plus visibles sur un site trop monochrome ?",hybrid_weighted,3,0.6667,1.0000,1.0000,1.0000
+"Comment rendre les boutons importants plus visibles sur un site trop monochrome ?",hybrid_weighted,5,0.4000,1.0000,1.0000,1.0000
+"Comment rendre les boutons importants plus visibles sur un site trop monochrome ?",hybrid_weighted,10,0.2000,1.0000,1.0000,1.0000
+"Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Comment renforcer la confiance des visiteurs envers les avis affichés sur un site ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Ce candidat peut-il commencer à travailler tout de suite malgré son manque d'ancienneté ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi est-il déconseillé de laisser grossir un petit groupe religieux au-delà d'une douzaine de personnes ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi un outil de détection conçu ailleurs serait-il mal adapté au contexte local ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Comment le système détecte-t-il les tentatives de fraude ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Comment le système détecte-t-il les tentatives de fraude ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Comment le système détecte-t-il les tentatives de fraude ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Comment le système détecte-t-il les tentatives de fraude ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Comment le système détecte-t-il les tentatives de fraude ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Comment le système détecte-t-il les tentatives de fraude ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Comment le système détecte-t-il les tentatives de fraude ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Comment le système détecte-t-il les tentatives de fraude ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Comment le système détecte-t-il les tentatives de fraude ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Comment le système détecte-t-il les tentatives de fraude ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Comment le système détecte-t-il les tentatives de fraude ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Comment le système détecte-t-il les tentatives de fraude ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi combine-t-on règles métiers, machine learning et LLM plutôt qu'une seule approche ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Comment améliorer la page d'accueil du site de l'UPB ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Comment améliorer la page d'accueil du site de l'UPB ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Comment améliorer la page d'accueil du site de l'UPB ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Comment améliorer la page d'accueil du site de l'UPB ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Comment améliorer la page d'accueil du site de l'UPB ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Comment améliorer la page d'accueil du site de l'UPB ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Comment améliorer la page d'accueil du site de l'UPB ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Comment améliorer la page d'accueil du site de l'UPB ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Comment améliorer la page d'accueil du site de l'UPB ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Comment améliorer la page d'accueil du site de l'UPB ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Comment améliorer la page d'accueil du site de l'UPB ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Comment améliorer la page d'accueil du site de l'UPB ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi les cartes du site manquent-elles de hiérarchie visuelle ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Comment bien préparer un sermon ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Comment bien préparer un sermon ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Comment bien préparer un sermon ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Comment bien préparer un sermon ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Comment bien préparer un sermon ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Comment bien préparer un sermon ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Comment bien préparer un sermon ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Comment bien préparer un sermon ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Comment bien préparer un sermon ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Comment bien préparer un sermon ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Comment bien préparer un sermon ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Comment bien préparer un sermon ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quel est le rôle d'un dirigeant d'église de maison ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quel est le rôle d'un dirigeant d'église de maison ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quel est le rôle d'un dirigeant d'église de maison ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quel est le rôle d'un dirigeant d'église de maison ?",lexical,3,0.3333,1.0000,1.0000,1.0000
+"Quel est le rôle d'un dirigeant d'église de maison ?",lexical,5,0.2000,1.0000,1.0000,1.0000
+"Quel est le rôle d'un dirigeant d'église de maison ?",lexical,10,0.1000,1.0000,1.0000,1.0000
+"Quel est le rôle d'un dirigeant d'église de maison ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quel est le rôle d'un dirigeant d'église de maison ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quel est le rôle d'un dirigeant d'église de maison ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quel est le rôle d'un dirigeant d'église de maison ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quel est le rôle d'un dirigeant d'église de maison ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quel est le rôle d'un dirigeant d'église de maison ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Qu'est-ce qui distingue une doctrine essentielle d'une doctrine périphérique ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quelle est l'expérience professionnelle de ce candidat ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quelle est l'expérience professionnelle de ce candidat ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quelle est l'expérience professionnelle de ce candidat ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quelle est l'expérience professionnelle de ce candidat ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quelle est l'expérience professionnelle de ce candidat ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quelle est l'expérience professionnelle de ce candidat ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quelle est l'expérience professionnelle de ce candidat ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quelle est l'expérience professionnelle de ce candidat ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quelle est l'expérience professionnelle de ce candidat ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quelle est l'expérience professionnelle de ce candidat ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quelle est l'expérience professionnelle de ce candidat ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quelle est l'expérience professionnelle de ce candidat ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Comment les alertes sont-elles rendues compréhensibles pour des équipes non expertes ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Comment interpréter correctement un verset biblique ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Comment interpréter correctement un verset biblique ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Comment interpréter correctement un verset biblique ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Comment interpréter correctement un verset biblique ?",lexical,3,0.3333,1.0000,1.0000,1.0000
+"Comment interpréter correctement un verset biblique ?",lexical,5,0.2000,1.0000,1.0000,1.0000
+"Comment interpréter correctement un verset biblique ?",lexical,10,0.1000,1.0000,1.0000,1.0000
+"Comment interpréter correctement un verset biblique ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Comment interpréter correctement un verset biblique ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Comment interpréter correctement un verset biblique ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Comment interpréter correctement un verset biblique ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Comment interpréter correctement un verset biblique ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Comment interpréter correctement un verset biblique ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quelle est l'architecture générale du système de détection de fraude ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quelle est l'architecture générale du système de détection de fraude ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quelle est l'architecture générale du système de détection de fraude ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quelle est l'architecture générale du système de détection de fraude ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quelle est l'architecture générale du système de détection de fraude ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quelle est l'architecture générale du système de détection de fraude ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quelle est l'architecture générale du système de détection de fraude ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quelle est l'architecture générale du système de détection de fraude ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quelle est l'architecture générale du système de détection de fraude ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quelle est l'architecture générale du système de détection de fraude ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quelle est l'architecture générale du système de détection de fraude ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quelle est l'architecture générale du système de détection de fraude ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quelles technologies composent la stack technique du projet ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quelles technologies composent la stack technique du projet ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quelles technologies composent la stack technique du projet ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quelles technologies composent la stack technique du projet ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quelles technologies composent la stack technique du projet ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quelles technologies composent la stack technique du projet ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quelles technologies composent la stack technique du projet ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quelles technologies composent la stack technique du projet ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quelles technologies composent la stack technique du projet ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quelles technologies composent la stack technique du projet ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quelles technologies composent la stack technique du projet ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quelles technologies composent la stack technique du projet ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Comment les journaux d'événements sont-ils centralisés et indexés ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Comment les journaux d'événements sont-ils centralisés et indexés ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Comment les journaux d'événements sont-ils centralisés et indexés ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Comment les journaux d'événements sont-ils centralisés et indexés ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Comment les journaux d'événements sont-ils centralisés et indexés ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Comment les journaux d'événements sont-ils centralisés et indexés ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Comment les journaux d'événements sont-ils centralisés et indexés ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Comment les journaux d'événements sont-ils centralisés et indexés ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Comment les journaux d'événements sont-ils centralisés et indexés ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Comment les journaux d'événements sont-ils centralisés et indexés ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Comment les journaux d'événements sont-ils centralisés et indexés ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Comment les journaux d'événements sont-ils centralisés et indexés ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quels algorithmes de machine learning sont envisagés pour détecter les anomalies ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quel rôle joue le LLM dans le pipeline, par rapport au calcul du score de risque ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quelles sections du site nécessitent une refonte selon l'audit ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quelles sections du site nécessitent une refonte selon l'audit ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quelles sections du site nécessitent une refonte selon l'audit ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quelles sections du site nécessitent une refonte selon l'audit ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quelles sections du site nécessitent une refonte selon l'audit ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quelles sections du site nécessitent une refonte selon l'audit ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quelles sections du site nécessitent une refonte selon l'audit ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quelles sections du site nécessitent une refonte selon l'audit ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quelles sections du site nécessitent une refonte selon l'audit ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quelles sections du site nécessitent une refonte selon l'audit ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quelles sections du site nécessitent une refonte selon l'audit ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quelles sections du site nécessitent une refonte selon l'audit ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Comment améliorer l'espacement et la lisibilité des sections du site ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Comment améliorer l'espacement et la lisibilité des sections du site ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Comment améliorer l'espacement et la lisibilité des sections du site ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Comment améliorer l'espacement et la lisibilité des sections du site ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Comment améliorer l'espacement et la lisibilité des sections du site ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Comment améliorer l'espacement et la lisibilité des sections du site ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Comment améliorer l'espacement et la lisibilité des sections du site ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Comment améliorer l'espacement et la lisibilité des sections du site ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Comment améliorer l'espacement et la lisibilité des sections du site ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Comment améliorer l'espacement et la lisibilité des sections du site ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Comment améliorer l'espacement et la lisibilité des sections du site ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Comment améliorer l'espacement et la lisibilité des sections du site ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Comment le pipeline d'ingestion des logs est-il structuré ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Comment le pipeline d'ingestion des logs est-il structuré ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Comment le pipeline d'ingestion des logs est-il structuré ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Comment le pipeline d'ingestion des logs est-il structuré ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Comment le pipeline d'ingestion des logs est-il structuré ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Comment le pipeline d'ingestion des logs est-il structuré ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Comment le pipeline d'ingestion des logs est-il structuré ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Comment le pipeline d'ingestion des logs est-il structuré ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Comment le pipeline d'ingestion des logs est-il structuré ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Comment le pipeline d'ingestion des logs est-il structuré ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Comment le pipeline d'ingestion des logs est-il structuré ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Comment le pipeline d'ingestion des logs est-il structuré ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quelle est la différence entre monitoring traditionnel et observabilité intelligente ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quelles animations sont recommandées pour moderniser le site ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quelles animations sont recommandées pour moderniser le site ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quelles animations sont recommandées pour moderniser le site ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quelles animations sont recommandées pour moderniser le site ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quelles animations sont recommandées pour moderniser le site ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quelles animations sont recommandées pour moderniser le site ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quelles animations sont recommandées pour moderniser le site ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quelles animations sont recommandées pour moderniser le site ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quelles animations sont recommandées pour moderniser le site ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quelles animations sont recommandées pour moderniser le site ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quelles animations sont recommandées pour moderniser le site ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quelles animations sont recommandées pour moderniser le site ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quelles obligations réglementaires UEMOA doit respecter GENIUS PAY ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quels sont les risques de fraude spécifiques au Mobile Money en Afrique de l'Ouest ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi la conformité à la Directive LCB-FT est-elle importante pour un orchestrateur de paiement ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quel pourcentage des utilisateurs de Mobile Money en Côte d'Ivoire a déjà été exposé à une tentative d'escroquerie ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"En quoi ce projet est-il jugé pertinent, faisable et original ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Pourquoi existe-t-il autant de dénominations et de fausses doctrines aujourd'hui ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?",lexical,3,0.3333,1.0000,1.0000,1.0000
+"Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?",lexical,5,0.2000,1.0000,1.0000,1.0000
+"Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?",lexical,10,0.1000,1.0000,1.0000,1.0000
+"Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quelles conséquences a eu l'édit de tolérance de Constantin pour l'Église ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Dans quelle ville ce candidat souhaite-t-il travailler ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Dans quelle ville ce candidat souhaite-t-il travailler ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Dans quelle ville ce candidat souhaite-t-il travailler ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Dans quelle ville ce candidat souhaite-t-il travailler ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Dans quelle ville ce candidat souhaite-t-il travailler ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Dans quelle ville ce candidat souhaite-t-il travailler ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Dans quelle ville ce candidat souhaite-t-il travailler ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Dans quelle ville ce candidat souhaite-t-il travailler ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Dans quelle ville ce candidat souhaite-t-il travailler ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Dans quelle ville ce candidat souhaite-t-il travailler ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Dans quelle ville ce candidat souhaite-t-il travailler ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Dans quelle ville ce candidat souhaite-t-il travailler ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quel est l'enjeu de la haute disponibilité des services pour GENIUS PAY ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quel est l'objectif principal de cet audit UX/UI ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quel est l'objectif principal de cet audit UX/UI ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quel est l'objectif principal de cet audit UX/UI ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quel est l'objectif principal de cet audit UX/UI ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quel est l'objectif principal de cet audit UX/UI ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quel est l'objectif principal de cet audit UX/UI ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quel est l'objectif principal de cet audit UX/UI ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quel est l'objectif principal de cet audit UX/UI ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quel est l'objectif principal de cet audit UX/UI ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quel est l'objectif principal de cet audit UX/UI ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quel est l'objectif principal de cet audit UX/UI ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quel est l'objectif principal de cet audit UX/UI ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quel projet lié à l'intelligence artificielle documentaire est mentionné dans le profil du candidat ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quelle hypothèse du mémoire est directement liée à la réduction du temps de résolution des incidents ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quelle est la différence entre une interprétation correcte d'un texte biblique et une interprétation qui y ajoute des idées personnelles ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"En quoi les privilèges accordés au clergé sous Constantin sont-ils liés à l'arrivée d'hypocrites dans l'Église ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Que recommande l'audit pour la section des témoignages du site ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Que recommande l'audit pour la section des témoignages du site ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Que recommande l'audit pour la section des témoignages du site ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Que recommande l'audit pour la section des témoignages du site ?",lexical,3,0.3333,1.0000,1.0000,1.0000
+"Que recommande l'audit pour la section des témoignages du site ?",lexical,5,0.2000,1.0000,1.0000,1.0000
+"Que recommande l'audit pour la section des témoignages du site ?",lexical,10,0.1000,1.0000,1.0000,1.0000
+"Que recommande l'audit pour la section des témoignages du site ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Que recommande l'audit pour la section des témoignages du site ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Que recommande l'audit pour la section des témoignages du site ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Que recommande l'audit pour la section des témoignages du site ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Que recommande l'audit pour la section des témoignages du site ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Que recommande l'audit pour la section des témoignages du site ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"sécurité",semantic,3,1.0000,0.7500,1.0000,1.0000
+"sécurité",semantic,5,0.8000,1.0000,1.0000,1.0000
+"sécurité",semantic,10,0.4000,1.0000,1.0000,1.0000
+"sécurité",lexical,3,0.3333,0.2500,0.4693,1.0000
+"sécurité",lexical,5,0.2000,0.2500,0.3904,1.0000
+"sécurité",lexical,10,0.1000,0.2500,0.3904,1.0000
+"sécurité",hybrid_rrf,3,1.0000,0.7500,1.0000,1.0000
+"sécurité",hybrid_rrf,5,0.8000,1.0000,1.0000,1.0000
+"sécurité",hybrid_rrf,10,0.4000,1.0000,1.0000,1.0000
+"sécurité",hybrid_weighted,3,1.0000,0.7500,1.0000,1.0000
+"sécurité",hybrid_weighted,5,0.8000,1.0000,1.0000,1.0000
+"sécurité",hybrid_weighted,10,0.4000,1.0000,1.0000,1.0000
+"expérience",semantic,3,0.0000,0.0000,0.0000,0.2000
+"expérience",semantic,5,0.2000,1.0000,0.3869,0.2000
+"expérience",semantic,10,0.1000,1.0000,0.3869,0.2000
+"expérience",lexical,3,0.3333,1.0000,1.0000,1.0000
+"expérience",lexical,5,0.2000,1.0000,1.0000,1.0000
+"expérience",lexical,10,0.1000,1.0000,1.0000,1.0000
+"expérience",hybrid_rrf,3,0.3333,1.0000,0.6309,0.5000
+"expérience",hybrid_rrf,5,0.2000,1.0000,0.6309,0.5000
+"expérience",hybrid_rrf,10,0.1000,1.0000,0.6309,0.5000
+"expérience",hybrid_weighted,3,0.3333,1.0000,0.6309,0.5000
+"expérience",hybrid_weighted,5,0.2000,1.0000,0.6309,0.5000
+"expérience",hybrid_weighted,10,0.1000,1.0000,0.6309,0.5000
+"Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?",semantic,3,0.6667,1.0000,1.0000,1.0000
+"Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?",semantic,5,0.4000,1.0000,1.0000,1.0000
+"Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?",semantic,10,0.2000,1.0000,1.0000,1.0000
+"Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?",hybrid_rrf,3,0.6667,1.0000,1.0000,1.0000
+"Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?",hybrid_rrf,5,0.4000,1.0000,1.0000,1.0000
+"Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?",hybrid_rrf,10,0.2000,1.0000,1.0000,1.0000
+"Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?",hybrid_weighted,3,0.6667,1.0000,1.0000,1.0000
+"Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?",hybrid_weighted,5,0.4000,1.0000,1.0000,1.0000
+"Comment vérifier qu'une information ou une alerte est fiable avant d'agir dessus ?",hybrid_weighted,10,0.2000,1.0000,1.0000,1.0000
+"En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"En quoi le conseil donné par Jethro à Moïse illustre-t-il le principe derrière la taille idéale d'un groupe d'église de maison ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
+"Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?",semantic,3,0.3333,1.0000,1.0000,1.0000
+"Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?",semantic,5,0.2000,1.0000,1.0000,1.0000
+"Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?",semantic,10,0.1000,1.0000,1.0000,1.0000
+"Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?",lexical,3,0.0000,0.0000,0.0000,0.0000
+"Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?",lexical,5,0.0000,0.0000,0.0000,0.0000
+"Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?",lexical,10,0.0000,0.0000,0.0000,0.0000
+"Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?",hybrid_rrf,3,0.3333,1.0000,1.0000,1.0000
+"Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?",hybrid_rrf,5,0.2000,1.0000,1.0000,1.0000
+"Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?",hybrid_rrf,10,0.1000,1.0000,1.0000,1.0000
+"Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?",hybrid_weighted,3,0.3333,1.0000,1.0000,1.0000
+"Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?",hybrid_weighted,5,0.2000,1.0000,1.0000,1.0000
+"Quel volume annuel de transactions mobiles est enregistré dans la zone UEMOA selon les statistiques citées ?",hybrid_weighted,10,0.1000,1.0000,1.0000,1.0000
