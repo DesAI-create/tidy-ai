@@ -95,7 +95,7 @@ Règles :
 async function callSandboxExecute(sandboxUrl: string, sandboxSecret: string, sandboxSessionId: string, code: string) {
   const res = await fetch(`${sandboxUrl}/v1/execute`, {
     method: "POST",
-    headers: { "X-Sandbox-Secret": sandboxSecret, "Content-Type": "application/json" },
+    headers: { "X-Sandbox-Secret": sandboxSecret, "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" },
     body: JSON.stringify({ sandbox_session_id: sandboxSessionId, code }),
   });
   const body = await res.json();
@@ -159,7 +159,7 @@ serve(async (req) => {
 
       const inspectRes = await fetch(`${SANDBOX_URL}/v1/inspect`, {
         method: "POST",
-        headers: { "X-Sandbox-Secret": SANDBOX_SECRET },
+        headers: { "X-Sandbox-Secret": SANDBOX_SECRET, "ngrok-skip-browser-warning": "true" },
         body: form,
       });
       if (!inspectRes.ok) {

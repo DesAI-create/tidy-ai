@@ -227,11 +227,14 @@ export function useStreamChat() {
           }
         }
 
-        // Streaming complete — invalidate queries to refresh DB data
-        qc.invalidateQueries({ queryKey: ["conversation-messages", vars.conversationId] });
+        // Streaming complete — refresh DB data before clearing the local
+        // streaming bubble, so the persisted message is already in the
+        // "messages" list by the time it replaces it (avoids a duplicate
+        // render of the same answer, and avoids a blank flash).
+        await qc.invalidateQueries({ queryKey: ["conversation-messages", vars.conversationId] });
         qc.invalidateQueries({ queryKey: ["conversations"] });
 
-        setState((s) => ({ ...s, isStreaming: false }));
+        setState((s) => ({ ...s, isStreaming: false, streamingContent: "", streamingSources: [] }));
       } catch (err: unknown) {
         if ((err as Error)?.name === "AbortError") {
           setState((s) => ({ ...s, isStreaming: false }));

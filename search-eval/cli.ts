@@ -189,7 +189,7 @@ async function cmdEvaluate(args: CliArgs): Promise<void> {
   const cumul = {} as Record<Mode, ModeStats>;
   for (const m of MODES) cumul[m] = { precision: emptyKMap(), recall: emptyKMap(), ndcg: emptyKMap(), rr: [] };
 
-  const csvRows: string[] = ["query,mode,k,precision,recall,ndcg"];
+  const csvRows: string[] = ["query,mode,k,precision,recall,ndcg,rr"];
   let evaluated = 0;
 
   for (const { id: queryId, text } of queries) {
@@ -204,7 +204,8 @@ async function cmdEvaluate(args: CliArgs): Promise<void> {
     const rankings = await computeRankings(text, alpha);
     for (const mode of MODES) {
       const ranking = rankings[mode];
-      cumul[mode].rr.push(reciprocalRank(ranking, relevant));
+      const rr = reciprocalRank(ranking, relevant);
+      cumul[mode].rr.push(rr);
       for (const k of kValues) {
         const p = precisionAtK(ranking, relevant, k);
         const r = recallAtK(ranking, relevant, k);
@@ -212,7 +213,7 @@ async function cmdEvaluate(args: CliArgs): Promise<void> {
         cumul[mode].precision[k].push(p);
         cumul[mode].recall[k].push(r);
         cumul[mode].ndcg[k].push(n);
-        csvRows.push(`"${text.replace(/"/g, '""')}",${mode},${k},${p.toFixed(4)},${r.toFixed(4)},${n.toFixed(4)}`);
+        csvRows.push(`"${text.replace(/"/g, '""')}",${mode},${k},${p.toFixed(4)},${r.toFixed(4)},${n.toFixed(4)},${rr.toFixed(4)}`);
       }
     }
   }

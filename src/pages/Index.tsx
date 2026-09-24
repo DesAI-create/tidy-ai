@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { FolderOpen, Sparkles } from "lucide-react";
 import { SearchBar } from "@/components/SearchBar";
 import { UploadZone } from "@/components/UploadZone";
 import { StatsCards } from "@/components/StatsCards";
 import { DocumentCard } from "@/components/DocumentCard";
 import { DocumentDetails } from "@/components/DocumentDetails";
+import { DocumentSkeletons, EmptyState, Page } from "@/components/layout/Page";
 import { useDocuments, type Document } from "@/hooks/useDocuments";
 
 const Index = () => {
@@ -18,76 +18,62 @@ const Index = () => {
   const recentDocs = documents?.slice(0, 5) ?? [];
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero */}
-      <div className="gradient-bg">
-        <div className="max-w-4xl mx-auto px-4 pt-16 pb-24 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center justify-center gap-3 mb-6"
-          >
-            <div className="w-12 h-12 rounded-2xl bg-primary-foreground/20 backdrop-blur-sm flex items-center justify-center">
-              <Sparkles className="text-primary-foreground" size={24} />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold font-display text-primary-foreground">
-              Tidy AI
-            </h1>
-          </motion.div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="text-primary-foreground/80 text-lg mb-10 max-w-lg mx-auto"
-          >
-            Gestion intelligente de vos documents avec recherche propulsée par l'IA
-          </motion.p>
+    <Page wide>
+      <motion.section
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="aurora relative flex flex-col gap-3.5 overflow-hidden rounded-[32px] px-6 pb-9 pt-10 md:px-14 md:pb-11 md:pt-14"
+      >
+        <span className="inline-flex h-[30px] items-center gap-[7px] self-start whitespace-nowrap rounded-full bg-white/60 px-[13px] text-[12.5px] font-medium text-olive-dark dark:bg-white/10 dark:text-olive-light">
+          <Sparkles size={14} />
+          Recherche hybride · sémantique + lexicale
+        </span>
+        <h1 className="mt-1.5 max-w-[760px] text-[44px] leading-[1.02] tracking-[-0.025em] md:text-[62px]">
+          Retrouvez l'<em className="text-olive-dark dark:text-olive-light">information</em>, pas le fichier
+        </h1>
+        <p className="max-w-[560px] text-[17px] leading-normal text-foreground/70">
+          Gestion intelligente de vos documents avec recherche propulsée par l'IA
+        </p>
+        <div className="mt-[18px]">
           <SearchBar onSearch={(q) => navigate(`/search?q=${encodeURIComponent(q)}`)} autoFocus />
         </div>
-      </div>
+      </motion.section>
 
-      {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 -mt-10 pb-24 space-y-8">
-        <UploadZone />
-        <StatsCards />
+      <UploadZone />
+      <StatsCards />
 
-        {/* Recent Documents */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-        >
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-bold font-display text-foreground">Documents récents</h2>
-            <Link to="/documents">
-              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground gap-1">
-                Voir tout <ArrowRight size={14} />
-              </Button>
-            </Link>
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.4 }}
+        className="flex flex-col gap-3.5"
+      >
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-[30px]">Documents récents</h2>
+          <Link to="/documents" className="text-sm font-medium text-olive hover:text-olive-dark">
+            Voir tout →
+          </Link>
+        </div>
+        {isLoading ? (
+          <DocumentSkeletons count={3} />
+        ) : recentDocs.length === 0 ? (
+          <EmptyState
+            icon={FolderOpen}
+            title="Aucun document pour le moment."
+            description="Téléversez votre premier fichier !"
+          />
+        ) : (
+          <div className="flex flex-col gap-3">
+            {recentDocs.map((doc, i) => (
+              <DocumentCard key={doc.id} doc={doc} index={i} onViewDetails={setSelectedDoc} />
+            ))}
           </div>
-          {isLoading ? (
-            <div className="space-y-3">
-              {[...Array(3)].map((_, i) => (
-                <div key={i} className="glass-card rounded-2xl p-5 animate-pulse h-24" />
-              ))}
-            </div>
-          ) : recentDocs.length === 0 ? (
-            <div className="glass-card rounded-2xl p-8 text-center text-muted-foreground">
-              <p>Aucun document pour le moment. Téléversez votre premier fichier !</p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {recentDocs.map((doc, i) => (
-                <DocumentCard key={doc.id} doc={doc} index={i} onViewDetails={setSelectedDoc} />
-              ))}
-            </div>
-          )}
-        </motion.div>
-      </div>
+        )}
+      </motion.section>
 
       <DocumentDetails doc={selectedDoc} onClose={() => setSelectedDoc(null)} />
-    </div>
+    </Page>
   );
 };
 

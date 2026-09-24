@@ -15,10 +15,19 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Space Grotesk", "system-ui", "sans-serif"],
+        sans: ["Geist", "system-ui", "sans-serif"],
+        display: ["Newsreader", "Georgia", "serif"],
+        mono: ["Geist Mono", "ui-monospace", "monospace"],
       },
       colors: {
+        olive: {
+          DEFAULT: "hsl(var(--olive))",
+          light: "hsl(var(--olive-light))",
+          dark: "hsl(var(--olive-dark))",
+        },
+        sky: "hsl(var(--sky))",
+        sage: "hsl(var(--sage))",
+        tint: "hsl(var(--tint))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -70,6 +79,15 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+      },
+      transitionDuration: { 380: "380ms" },
+      transitionTimingFunction: { soft: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      boxShadow: {
+        card: "var(--shadow-card)",
+        "card-hover": "var(--shadow-card-hover)",
+        float: "var(--shadow-float)",
+        pop: "var(--shadow-pop)",
+        drawer: "var(--shadow-drawer)",
       },
       borderRadius: {
         lg: "var(--radius)",

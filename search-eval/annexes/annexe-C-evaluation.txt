@@ -1,0 +1,34 @@
+Annexe C — Exécution de l'évaluation comparative (recherche sémantique / lexicale / hybride)
+================================================================================
+
+Commande exécutée (PowerShell, à la racine du dépôt) :
+
+Get-Content supabase\functions\.env.local | ForEach-Object {
+  if ($_ -match '^([A-Z_]+)="?([^"]*)"?$') {
+    Set-Item -Path "env:$($matches[1])" -Value $matches[2]
+  }
+}
+$env:EVAL_USER_ID = "1992202e-c7b6-4905-b011-7f07315967e1"
+deno run --allow-net --allow-env --allow-read --allow-write search-eval/cli.ts evaluate
+
+Sortie console obtenue :
+
+(!) "MTTR" ignorée : aucun document jugé pertinent (annotée ou pas encore).
+(!) "Hoc signo vinces" ignorée : aucun document jugé pertinent (annotée ou pas encore).
+
+## Résultats sur 58 requête(s) annotée(s) (alpha=0.5 pour hybrid_weighted)
+
+| Mode            | MRR   | P@3   | P@5   | P@10  | R@3   | R@5   | R@10  | nDCG@3 | nDCG@5 | nDCG@10 |
+|-----------------|-------|-------|-------|-------|-------|-------|-------|--------|--------|---------|
+| semantic        | 0.943 | 0.339 | 0.210 | 0.105 | 0.944 | 0.966 | 0.966 | 0.942  | 0.949  | 0.949   |
+| lexical         | 0.233 | 0.080 | 0.048 | 0.024 | 0.228 | 0.228 | 0.228 | 0.226  | 0.225  | 0.225   |
+| hybrid_rrf      | 0.983 | 0.356 | 0.217 | 0.109 | 0.996 | 1.000 | 1.000 | 0.987  | 0.987  | 0.987   |
+| hybrid_weighted | 0.974 | 0.356 | 0.217 | 0.109 | 0.996 | 1.000 | 1.000 | 0.981  | 0.981  | 0.981   |
+
+Détail par requête écrit dans search-eval/data/eval-results.csv
+
+Corpus de test : 4 documents (profil candidat sodeci.pdf, Audit_UX_UI_UPB_detaille.pdf,
+MEMOIRE DE FIN DE CYCLE.docx, Ecole Biblique d Exo de révision.docx), 60 requêtes réparties
+en 6 catégories expérimentales (A : lexicale/termes explicites, B : sémantique/reformulation,
+C : questions naturelles, D : technique/architecture, E : métier/réglementaire,
+F : difficile/ambiguë/croisée), annotées selon la méthode du pooling (TREC).
