@@ -1,31 +1,43 @@
-import { FileText, Image, Table, Presentation, File, Music, Video } from "lucide-react";
+import { FileText, FileType2, FileSpreadsheet, Sheet, Image, AudioLines, Clapperboard, Presentation, File } from "lucide-react";
 
-export const FILE_TYPE_CONFIG: Record<string, { icon: typeof FileText; label: string; color: string }> = {
-  "application/pdf": { icon: FileText, label: "PDF", color: "text-destructive" },
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": { icon: FileText, label: "DOCX", color: "text-primary" },
-  "text/plain": { icon: FileText, label: "TXT", color: "text-muted-foreground" },
-  "text/markdown": { icon: FileText, label: "MD", color: "text-muted-foreground" },
-  "image/jpeg": { icon: Image, label: "JPG", color: "text-success" },
-  "image/png": { icon: Image, label: "PNG", color: "text-success" },
-  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": { icon: Table, label: "XLSX", color: "text-success" },
-  "text/csv": { icon: Table, label: "CSV", color: "text-success" },
-  "application/vnd.openxmlformats-officedocument.presentationml.presentation": { icon: Presentation, label: "PPTX", color: "text-warning" },
-  "audio/mpeg": { icon: Music, label: "MP3", color: "text-primary" },
-  "audio/wav": { icon: Music, label: "WAV", color: "text-primary" },
-  "audio/x-wav": { icon: Music, label: "WAV", color: "text-primary" },
-  "audio/mp4": { icon: Music, label: "M4A", color: "text-primary" },
-  "audio/x-m4a": { icon: Music, label: "M4A", color: "text-primary" },
-  "audio/ogg": { icon: Music, label: "OGG", color: "text-primary" },
-  "audio/webm": { icon: Music, label: "WEBM", color: "text-primary" },
-  "video/mp4": { icon: Video, label: "MP4", color: "text-warning" },
-  "video/webm": { icon: Video, label: "WEBM", color: "text-warning" },
-  "video/quicktime": { icon: Video, label: "MOV", color: "text-warning" },
-  "video/x-msvideo": { icon: Video, label: "AVI", color: "text-warning" },
-  "video/x-matroska": { icon: Video, label: "MKV", color: "text-warning" },
+// `tile` = fond + couleur de la pastille d'icône (design system : une teinte douce par famille de fichier).
+type FileKind = { icon: typeof FileText; label: string; tile: string };
+
+const PDF = "bg-[#F6E3DE] text-[#9C3F2C]";
+const WORD = "bg-[#DDEBF2] text-[#2F5A6E]";
+const TEXT = "bg-[#E9EAEC] text-[#2E3338]";
+const IMAGE = "bg-[#EAE3F1] text-[#5B4577]";
+const SHEET = "bg-[#E9EDD2] text-[#4A5A12]";
+const SLIDES = "bg-[#F6E6D6] text-[#8A4B16]";
+const AUDIO = "bg-[#F4EBD6] text-[#7A5A16]";
+const VIDEO = "bg-[#E4E7E2] text-[#3A4236]";
+
+export const FILE_TYPE_CONFIG: Record<string, FileKind> = {
+  "application/pdf": { icon: FileText, label: "PDF", tile: PDF },
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": { icon: FileType2, label: "DOCX", tile: WORD },
+  "text/plain": { icon: FileText, label: "TXT", tile: TEXT },
+  "text/markdown": { icon: FileText, label: "MD", tile: TEXT },
+  "image/jpeg": { icon: Image, label: "JPG", tile: IMAGE },
+  "image/png": { icon: Image, label: "PNG", tile: IMAGE },
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": { icon: FileSpreadsheet, label: "XLSX", tile: SHEET },
+  "text/csv": { icon: Sheet, label: "CSV", tile: SHEET },
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation": { icon: Presentation, label: "PPTX", tile: SLIDES },
+  "audio/mpeg": { icon: AudioLines, label: "MP3", tile: AUDIO },
+  "audio/wav": { icon: AudioLines, label: "WAV", tile: AUDIO },
+  "audio/x-wav": { icon: AudioLines, label: "WAV", tile: AUDIO },
+  "audio/mp4": { icon: AudioLines, label: "M4A", tile: AUDIO },
+  "audio/x-m4a": { icon: AudioLines, label: "M4A", tile: AUDIO },
+  "audio/ogg": { icon: AudioLines, label: "OGG", tile: AUDIO },
+  "audio/webm": { icon: AudioLines, label: "WEBM", tile: AUDIO },
+  "video/mp4": { icon: Clapperboard, label: "MP4", tile: VIDEO },
+  "video/webm": { icon: Clapperboard, label: "WEBM", tile: VIDEO },
+  "video/quicktime": { icon: Clapperboard, label: "MOV", tile: VIDEO },
+  "video/x-msvideo": { icon: Clapperboard, label: "AVI", tile: VIDEO },
+  "video/x-matroska": { icon: Clapperboard, label: "MKV", tile: VIDEO },
 };
 
-export function getFileConfig(mimeType: string) {
-  return FILE_TYPE_CONFIG[mimeType] || { icon: File, label: mimeType.split("/").pop()?.toUpperCase() || "FILE", color: "text-muted-foreground" };
+export function getFileConfig(mimeType: string): FileKind {
+  return FILE_TYPE_CONFIG[mimeType] || { icon: File, label: mimeType.split("/").pop()?.toUpperCase() || "FILE", tile: TEXT };
 }
 
 export function formatFileSize(bytes: number): string {
@@ -71,12 +83,12 @@ export const ACCEPTED_FILE_TYPES = {
 export const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
 
 export const CATEGORY_COLORS: Record<string, string> = {
-  juridique: "bg-primary/10 text-primary",
-  finance: "bg-success/10 text-success",
-  personnel: "bg-accent/10 text-accent",
-  technique: "bg-warning/10 text-warning",
-  administratif: "bg-destructive/10 text-destructive",
-  autre: "bg-muted text-muted-foreground",
+  juridique: "bg-[#E4EEF3] text-[#2F5A6E]",
+  finance: "bg-[#EEF0D8] text-[#4A5A12]",
+  personnel: "bg-[#F1E6EC] text-[#6B3551]",
+  technique: "bg-[#E9EAEC] text-[#2E3338]",
+  administratif: "bg-[#F4EEDD] text-[#6E5414]",
+  autre: "bg-[#EEF0EC] text-[#4A5446]",
 };
 
 export function getCategoryColor(category: string): string {

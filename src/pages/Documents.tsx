@@ -1,13 +1,13 @@
 import { useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Filter, X, AlertTriangle, Loader2 } from "lucide-react";
+import { Calendar as CalendarIcon, FilterX, RefreshCw, RotateCcw, TriangleAlert, Upload, X } from "lucide-react";
 import { useDocuments, useVerifyAllChunking, type Document } from "@/hooks/useDocuments";
 import { useCreateQuerySession } from "@/hooks/useExcelQuery";
 import { DocumentCard } from "@/components/DocumentCard";
 import { DocumentDetails } from "@/components/DocumentDetails";
+import { DocumentSkeletons, EmptyState, Page, PageHeader } from "@/components/layout/Page";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -86,177 +86,182 @@ const Documents = () => {
     });
   }, [documents, categoryFilter, fileTypeFilter, dateFrom, dateTo]);
 
+  const total = documents?.length ?? 0;
+  const subtitle = hasFilters
+    ? `${filtered.length} document${filtered.length > 1 ? "s" : ""} sur ${total}`
+    : `${total} document${total > 1 ? "s" : ""} indexé${total > 1 ? "s" : ""}`;
+
+  const chip = "inline-flex h-7 items-center gap-1.5 rounded-full bg-foreground pl-3 pr-1.5 text-[12.5px] text-background dark:bg-olive-light dark:text-[#121212]";
+  const chipX = "flex h-[18px] w-[18px] items-center justify-center rounded-full bg-white/20";
+  const dateBtn = "h-11 flex-1 min-w-[150px] justify-start gap-2 rounded-2xl bg-secondary px-3.5 text-[13.5px] font-normal text-sage shadow-none hover:bg-secondary/70";
+
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <div className="gradient-bg">
-        <div className="max-w-5xl mx-auto px-4 pt-8 pb-16">
-          <Link to="/">
-            <Button variant="ghost" className="text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10 mb-4">
-              <ArrowLeft size={18} />
-              Retour
-            </Button>
-          </Link>
-          <h1 className="text-3xl font-bold font-display text-primary-foreground">
-            Tous les documents
-          </h1>
-          <p className="text-primary-foreground/70 mt-1">
-            {documents?.length ?? 0} document{(documents?.length ?? 0) > 1 ? "s" : ""} indexé{(documents?.length ?? 0) > 1 ? "s" : ""}
-          </p>
-        </div>
-      </div>
+    <Page wide>
+      <PageHeader
+        title={<>Tous les <em>documents</em></>}
+        subtitle={subtitle}
+        actions={
+          <Button asChild size="default" className="h-[46px] px-[22px]">
+            <Link to="/">
+              <Upload size={16} /> Téléverser
+            </Link>
+          </Button>
+        }
+      />
 
-      {/* Filters + List */}
-      <div className="max-w-5xl mx-auto px-4 -mt-8 pb-16 space-y-6">
-        {/* Chunking health banner */}
-        {!isLoading && chunkingProblems.length > 0 && (
-          <div className="flex items-center gap-3 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-3">
-            <AlertTriangle size={18} className="text-warning shrink-0" />
-            <p className="text-sm text-warning-foreground flex-1">
-              {chunkingProblems.length} document{chunkingProblems.length > 1 ? "s" : ""} avec un problème d'indexation
-              (recherche sémantique/lexicale incomplète pour {chunkingProblems.length > 1 ? "ces documents" : "ce document"}).
-            </p>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => verifyChunking.mutate(chunkingProblems)}
-              disabled={verifyChunking.isPending}
-            >
-              {verifyChunking.isPending ? (
-                <Loader2 size={14} className="mr-1.5 animate-spin" />
-              ) : null}
-              Vérifier tous les documents
-            </Button>
+      {!isLoading && chunkingProblems.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3.5 rounded-[22px] bg-gradient-to-r from-warning/20 to-warning/[0.08] py-3.5 pl-[18px] pr-3.5">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-warning/25 text-[#7A5410]">
+            <TriangleAlert size={17} />
           </div>
-        )}
+          <p className="min-w-[220px] flex-1 text-sm leading-[1.45] text-[#4E3A0E] dark:text-warning">
+            <strong className="font-semibold">
+              {chunkingProblems.length} document{chunkingProblems.length > 1 ? "s" : ""} avec un problème d'indexation
+            </strong>{" "}
+            (recherche sémantique/lexicale incomplète pour {chunkingProblems.length > 1 ? "ces documents" : "ce document"}).
+          </p>
+          <Button
+            variant="outline"
+            onClick={() => verifyChunking.mutate(chunkingProblems)}
+            disabled={verifyChunking.isPending}
+            className="h-10 text-[13.5px]"
+          >
+            <RefreshCw size={14} className={verifyChunking.isPending ? "animate-spin" : undefined} />
+            Vérifier tous les documents
+          </Button>
+        </div>
+      )}
 
-        {/* Filters bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="glass-card rounded-2xl p-4"
-        >
-          <div className="flex items-center gap-2 mb-3">
-            <Filter size={16} className="text-muted-foreground" />
-            <span className="text-sm font-medium text-foreground">Filtres</span>
-            {hasFilters && (
-              <Button variant="ghost" size="sm" onClick={clearFilters} className="ml-auto text-xs h-7">
-                <X size={14} />
-                Réinitialiser
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="surface-glass flex flex-col gap-3 rounded-[26px] p-2.5"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+            <SelectTrigger className="h-11 min-w-[150px] flex-1 rounded-2xl">
+              <SelectValue placeholder="Catégorie" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Toutes les catégories</SelectItem>
+              {CATEGORIES.map((c) => (
+                <SelectItem key={c} value={c} className="capitalize">
+                  {c.charAt(0).toUpperCase() + c.slice(1)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          <Select value={fileTypeFilter} onValueChange={setFileTypeFilter}>
+            <SelectTrigger className="h-11 min-w-[150px] flex-1 rounded-2xl">
+              <SelectValue placeholder="Type de fichier" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Tous les types</SelectItem>
+              {FILE_TYPES.map((ft) => (
+                <SelectItem key={ft.value} value={ft.value}>
+                  {ft.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="secondary" className={dateBtn}>
+                <CalendarIcon size={15} />
+                {dateFrom ? format(dateFrom, "dd MMM yyyy", { locale: fr }) : "Date début"}
               </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-2" align="start">
+              <Calendar mode="single" selected={dateFrom} onSelect={setDateFrom} locale={fr} />
+            </PopoverContent>
+          </Popover>
+
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="secondary" className={dateBtn}>
+                <CalendarIcon size={15} />
+                {dateTo ? format(dateTo, "dd MMM yyyy", { locale: fr }) : "Date fin"}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-2" align="start">
+              <Calendar mode="single" selected={dateTo} onSelect={setDateTo} locale={fr} />
+            </PopoverContent>
+          </Popover>
+
+          {hasFilters && (
+            <Button variant="ghost" onClick={clearFilters} className="h-11 text-[13.5px] text-sage">
+              <RotateCcw size={14} /> Réinitialiser
+            </Button>
+          )}
+        </div>
+
+        {hasFilters && (
+          <div className="flex flex-wrap items-center gap-2 px-1.5 pb-1">
+            <span className="text-[12.5px] text-sage">Filtres actifs</span>
+            {categoryFilter !== "all" && (
+              <span className={chip}>
+                {categoryFilter}
+                <button type="button" aria-label="Retirer" className={chipX} onClick={() => setCategoryFilter("all")}>
+                  <X size={11} />
+                </button>
+              </span>
+            )}
+            {fileTypeFilter !== "all" && (
+              <span className={chip}>
+                {FILE_TYPE_CONFIG[fileTypeFilter]?.label ?? fileTypeFilter}
+                <button type="button" aria-label="Retirer" className={chipX} onClick={() => setFileTypeFilter("all")}>
+                  <X size={11} />
+                </button>
+              </span>
+            )}
+            {dateFrom && (
+              <span className={chip}>
+                Depuis {format(dateFrom, "dd/MM/yyyy")}
+                <button type="button" aria-label="Retirer" className={chipX} onClick={() => setDateFrom(undefined)}>
+                  <X size={11} />
+                </button>
+              </span>
+            )}
+            {dateTo && (
+              <span className={chip}>
+                Jusqu'au {format(dateTo, "dd/MM/yyyy")}
+                <button type="button" aria-label="Retirer" className={chipX} onClick={() => setDateTo(undefined)}>
+                  <X size={11} />
+                </button>
+              </span>
             )}
           </div>
-          <div className="flex flex-wrap gap-3">
-            {/* Category */}
-            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-              <SelectTrigger className="w-[180px] bg-background">
-                <SelectValue placeholder="Catégorie" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Toutes les catégories</SelectItem>
-                {CATEGORIES.map((c) => (
-                  <SelectItem key={c} value={c} className="capitalize">
-                    {c.charAt(0).toUpperCase() + c.slice(1)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            {/* File type */}
-            <Select value={fileTypeFilter} onValueChange={setFileTypeFilter}>
-              <SelectTrigger className="w-[180px] bg-background">
-                <SelectValue placeholder="Type de fichier" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Tous les types</SelectItem>
-                {FILE_TYPES.map((ft) => (
-                  <SelectItem key={ft.value} value={ft.value}>
-                    {ft.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            {/* Date from */}
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="outline" className="w-[160px] justify-start text-left font-normal bg-background">
-                  {dateFrom ? format(dateFrom, "dd MMM yyyy", { locale: fr }) : "Date début"}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
-                <Calendar mode="single" selected={dateFrom} onSelect={setDateFrom} locale={fr} />
-              </PopoverContent>
-            </Popover>
-
-            {/* Date to */}
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="outline" className="w-[160px] justify-start text-left font-normal bg-background">
-                  {dateTo ? format(dateTo, "dd MMM yyyy", { locale: fr }) : "Date fin"}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
-                <Calendar mode="single" selected={dateTo} onSelect={setDateTo} locale={fr} />
-              </PopoverContent>
-            </Popover>
-          </div>
-
-          {/* Active filter badges */}
-          {hasFilters && (
-            <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-border/50">
-              {categoryFilter !== "all" && (
-                <Badge variant="secondary" className="gap-1">
-                  {categoryFilter}
-                  <X size={12} className="cursor-pointer" onClick={() => setCategoryFilter("all")} />
-                </Badge>
-              )}
-              {fileTypeFilter !== "all" && (
-                <Badge variant="secondary" className="gap-1">
-                  {FILE_TYPE_CONFIG[fileTypeFilter]?.label ?? fileTypeFilter}
-                  <X size={12} className="cursor-pointer" onClick={() => setFileTypeFilter("all")} />
-                </Badge>
-              )}
-              {dateFrom && (
-                <Badge variant="secondary" className="gap-1">
-                  Depuis {format(dateFrom, "dd/MM/yyyy")}
-                  <X size={12} className="cursor-pointer" onClick={() => setDateFrom(undefined)} />
-                </Badge>
-              )}
-              {dateTo && (
-                <Badge variant="secondary" className="gap-1">
-                  Jusqu'au {format(dateTo, "dd/MM/yyyy")}
-                  <X size={12} className="cursor-pointer" onClick={() => setDateTo(undefined)} />
-                </Badge>
-              )}
-            </div>
-          )}
-        </motion.div>
-
-        {/* Document list */}
-        {isLoading ? (
-          <div className="space-y-3">
-            {[...Array(5)].map((_, i) => (
-              <div key={i} className="glass-card rounded-2xl p-5 animate-pulse h-24" />
-            ))}
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="glass-card rounded-2xl p-12 text-center text-muted-foreground">
-            {hasFilters
-              ? "Aucun document ne correspond aux filtres sélectionnés."
-              : "Aucun document pour le moment."}
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {filtered.map((doc, i) => (
-              <DocumentCard key={doc.id} doc={doc} index={i} onViewDetails={setSelectedDoc} onAnalyze={handleAnalyze} />
-            ))}
-          </div>
         )}
-      </div>
+      </motion.div>
+
+      {isLoading ? (
+        <DocumentSkeletons count={5} />
+      ) : filtered.length === 0 ? (
+        hasFilters ? (
+          <EmptyState
+            icon={FilterX}
+            title="Aucun document ne correspond aux filtres sélectionnés."
+            action={
+              <Button variant="secondary" onClick={clearFilters}>
+                <RotateCcw size={14} /> Réinitialiser les filtres
+              </Button>
+            }
+          />
+        ) : (
+          <EmptyState icon={FilterX} title="Aucun document pour le moment." />
+        )
+      ) : (
+        <div className="flex flex-col gap-3">
+          {filtered.map((doc, i) => (
+            <DocumentCard key={doc.id} doc={doc} index={i} onViewDetails={setSelectedDoc} onAnalyze={handleAnalyze} />
+          ))}
+        </div>
+      )}
 
       <DocumentDetails doc={selectedDoc} onClose={() => setSelectedDoc(null)} />
-    </div>
+    </Page>
   );
 };
 

@@ -2,24 +2,25 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowLeft,
-  Plus,
-  Send,
-  Bot,
-  User,
+  ArrowUp,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Folder,
+  FolderInput,
+  FolderMinus,
+  FolderOpen,
+  FolderPlus,
+  Inbox,
   Loader2,
-  Trash2,
-  MessageSquare,
-  Sparkles,
+  MessagesSquare,
   MoreHorizontal,
   Pencil,
-  FolderPlus,
-  Folder,
-  FolderOpen,
-  Check,
+  Plus,
+  Square,
+  SquarePen,
+  Trash2,
   X,
-  ChevronRight,
-  Link2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -62,6 +63,7 @@ import {
 } from "@/hooks/useProjects";
 import { useDocument } from "@/hooks/useDocuments";
 import { DocumentDetails } from "@/components/DocumentDetails";
+import { MessageBubble, ThinkingPill } from "@/components/MessageBubble";
 import { cn } from "@/lib/utils";
 import { formatDistanceToNow } from "date-fns";
 import { fr } from "date-fns/locale";
@@ -71,7 +73,7 @@ export default function Chat() {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  const { data: conversations = [] } = useConversations();
+  const { data: conversations = [], isSuccess: conversationsLoaded } = useConversations();
   const { data: projects = [] } = useProjects();
   const { data: messages = [], isLoading: msgsLoading } = useConversationMessages(threadId);
   const createConvo = useCreateConversation();
@@ -114,15 +116,27 @@ export default function Chat() {
     return { byProject, orphans };
   }, [conversations]);
 
-  // Auto-create thread if none on /chat
+  // On /chat sans fil : réutiliser une conversation encore vierge, sinon en créer
+  // une seule fois. Le garde-fou empêche les créations en double (StrictMode,
+  // re-rendus, retours sur /chat).
+  const { mutate: createThread } = createConvo;
+  const autoThreadRef = useRef(false);
   useEffect(() => {
-    if (!user) return;
-    if (threadId) return;
-    if (createConvo.isPending) return;
-    createConvo.mutate(undefined, {
+    if (threadId) {
+      autoThreadRef.current = false;
+      return;
+    }
+    if (!user || !conversationsLoaded || autoThreadRef.current) return;
+    autoThreadRef.current = true;
+    const unused = conversations.find((c) => c.title === "Nouvelle conversation");
+    if (unused) {
+      navigate(`/chat/${unused.id}`, { replace: true });
+      return;
+    }
+    createThread(undefined, {
       onSuccess: (c) => navigate(`/chat/${c.id}`, { replace: true }),
     });
-  }, [threadId, user, createConvo, navigate]);
+  }, [threadId, user, conversationsLoaded, conversations, createThread, navigate]);
 
   useEffect(() => {
     textareaRef.current?.focus();
@@ -189,10 +203,10 @@ export default function Chat() {
             <button
               key={i}
               onClick={() => setSelectedDocId(src.id)}
-              className="inline-flex items-center text-xs font-medium px-1.5 py-0.5 mx-0.5 rounded bg-primary/10 text-primary hover:bg-primary/20 transition-colors align-baseline"
+              className="mx-0.5 inline-flex items-center rounded-md bg-olive-light/30 px-1.5 py-px align-baseline text-xs font-semibold text-olive-dark transition-colors hover:bg-olive-light/50"
               title={src.filename}
             >
-              [Doc {idx}]
+              Doc {idx}
             </button>
           );
         }
@@ -208,12 +222,12 @@ export default function Chat() {
       <div
         key={c.id}
         className={cn(
-          "group flex items-center gap-1 rounded-lg transition-colors",
-          isActive ? "bg-primary/10" : "hover:bg-muted/50"
+          "group flex items-center gap-1 rounded-2xl transition-all",
+          isActive ? "bg-card shadow-[0_8px_20px_-12px_rgba(51,63,15,0.35)]" : "hover:bg-card/60"
         )}
       >
         {isEditing ? (
-          <div className="flex-1 flex items-center gap-1 px-2 py-1">
+          <div className="flex flex-1 items-center gap-1 px-2 py-1.5">
             <Input
               autoFocus
               value={editingTitle}
@@ -222,12 +236,12 @@ export default function Chat() {
                 if (e.key === "Enter") commitRename();
                 if (e.key === "Escape") setEditingConvoId(null);
               }}
-              className="h-7 text-sm"
+              className="h-8 rounded-xl text-sm"
             />
-            <button onClick={commitRename} className="p-1 text-primary hover:bg-primary/10 rounded">
+            <button onClick={commitRename} aria-label="Valider" className="rounded-full p-1.5 text-olive-dark hover:bg-tint">
               <Check size={14} />
             </button>
-            <button onClick={() => setEditingConvoId(null)} className="p-1 text-muted-foreground hover:bg-muted rounded">
+            <button onClick={() => setEditingConvoId(null)} aria-label="Annuler" className="rounded-full p-1.5 text-sage hover:bg-tint">
               <X size={14} />
             </button>
           </div>
@@ -236,15 +250,10 @@ export default function Chat() {
             <button
               onClick={() => navigate(`/chat/${c.id}`)}
               onDoubleClick={() => startRename(c)}
-              className="flex-1 text-left px-3 py-2 min-w-0"
+              className="min-w-0 flex-1 px-3 py-[9px] text-left"
             >
-              <p className={cn(
-                "text-sm font-medium truncate",
-                isActive ? "text-primary" : "text-foreground"
-              )}>
-                {c.title}
-              </p>
-              <p className="text-[10px] text-muted-foreground">
+              <p className={cn("truncate text-[13.5px]", isActive ? "font-medium" : "font-normal")}>{c.title}</p>
+              <p className="mt-0.5 text-[11.5px] text-sage">
                 {formatDistanceToNow(new Date(c.updated_at), { addSuffix: true, locale: fr })}
               </p>
             </button>
@@ -252,40 +261,41 @@ export default function Chat() {
               <DropdownMenuTrigger asChild>
                 <button
                   onClick={(e) => e.stopPropagation()}
-                  className="opacity-0 group-hover:opacity-100 p-2 text-muted-foreground hover:text-foreground transition"
+                  aria-label="Options"
+                  className="p-2 text-sage opacity-0 transition hover:text-foreground focus:opacity-100 group-hover:opacity-100 data-[state=open]:opacity-100"
                 >
-                  <MoreHorizontal size={14} />
+                  <MoreHorizontal size={15} />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-52">
                 <DropdownMenuItem onClick={() => startRename(c)}>
-                  <Pencil size={14} className="mr-2" /> Renommer
+                  <Pencil size={14} className="mr-2 text-sage" /> Renommer
                 </DropdownMenuItem>
                 <DropdownMenuSub>
                   <DropdownMenuSubTrigger>
-                    <Link2 size={14} className="mr-2" /> Lier à un projet
+                    <FolderInput size={14} className="mr-2 text-sage" /> Lier à un projet
                   </DropdownMenuSubTrigger>
                   <DropdownMenuSubContent className="w-56">
-                    <DropdownMenuLabel className="text-xs">Projets</DropdownMenuLabel>
+                    <DropdownMenuLabel className="text-xs text-sage">Projets</DropdownMenuLabel>
                     {projects.length === 0 && (
-                      <p className="px-2 py-1.5 text-xs text-muted-foreground">Aucun projet</p>
+                      <p className="px-2 py-1.5 text-xs text-sage">Aucun projet</p>
                     )}
                     {projects.map((p) => (
                       <DropdownMenuItem
                         key={p.id}
                         onClick={() => assignConvo.mutate({ id: c.id, projectId: p.id })}
                       >
-                        <Folder size={14} className="mr-2" /> {p.name}
-                        {c.project_id === p.id && <Check size={14} className="ml-auto text-primary" />}
+                        <Folder size={14} className="mr-2 text-sage" /> {p.name}
+                        {c.project_id === p.id && <Check size={14} className="ml-auto text-olive-dark" />}
                       </DropdownMenuItem>
                     ))}
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={() => setNewProjectOpen(true)}>
-                      <FolderPlus size={14} className="mr-2" /> Nouveau projet…
+                    <DropdownMenuItem className="text-olive" onClick={() => setNewProjectOpen(true)}>
+                      <Plus size={14} className="mr-2" /> Nouveau projet…
                     </DropdownMenuItem>
                     {c.project_id && (
                       <DropdownMenuItem onClick={() => assignConvo.mutate({ id: c.id, projectId: null })}>
-                        <X size={14} className="mr-2" /> Retirer du projet
+                        <FolderMinus size={14} className="mr-2 text-sage" /> Retirer du projet
                       </DropdownMenuItem>
                     )}
                   </DropdownMenuSubContent>
@@ -313,55 +323,80 @@ export default function Chat() {
     );
   };
 
+  const sourceChips = (list: NonNullable<ConversationMessage["sources"]>) => (
+    <div className="flex flex-wrap gap-2">
+      {list.map((s) => (
+        <button
+          key={s.id + s.index}
+          onClick={() => setSelectedDocId(s.id)}
+          className="inline-flex h-[30px] items-center gap-[7px] rounded-full bg-card pl-1 pr-3 text-[12.5px] shadow-[0_4px_12px_-8px_rgba(18,18,18,0.3)] transition-transform hover:scale-[1.02]"
+        >
+          <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-foreground text-[11px] font-semibold text-olive-light dark:bg-olive-light dark:text-[#121212]">
+            {s.index}
+          </span>
+          {s.filename}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
-    <div className="min-h-screen bg-background flex flex-col md:flex-row pb-20">
-      {/* Sidebar */}
-      <aside className="md:w-72 md:border-r border-border/50 md:h-screen md:sticky md:top-0 flex flex-col">
-        <div className="p-4 flex items-center gap-2 border-b border-border/50">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/")} className="md:hidden">
-            <ArrowLeft size={20} />
-          </Button>
-          <h2 className="font-bold font-display gradient-text text-lg flex-1">Conversations</h2>
-          <Button size="icon" variant="ghost" onClick={() => setNewProjectOpen(true)} title="Nouveau projet">
-            <FolderPlus size={18} />
-          </Button>
-          <Button size="icon" variant="ghost" onClick={() => handleNewThread()} disabled={createConvo.isPending} title="Nouvelle conversation">
-            <Plus size={20} />
-          </Button>
+    <div className="flex min-h-0 flex-1 flex-col gap-4 p-4 lg:h-full lg:flex-row lg:p-0">
+      {/* Liste des conversations */}
+      <nav className="surface-glass relative flex max-h-[40vh] w-full shrink-0 flex-col gap-4 px-3 py-5 lg:max-h-none lg:w-[280px]">
+        <div className="flex items-center gap-1.5 px-1.5">
+          <h2 className="flex-1 text-2xl">Conversations</h2>
+          <button
+            type="button"
+            onClick={() => setNewProjectOpen(true)}
+            title="Nouveau projet"
+            aria-label="Nouveau projet"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-card shadow-[0_4px_12px_-6px_rgba(18,18,18,0.25)] transition-transform hover:scale-105"
+          >
+            <FolderPlus size={15} />
+          </button>
+          <button
+            type="button"
+            onClick={() => handleNewThread()}
+            disabled={createConvo.isPending}
+            title="Nouvelle conversation"
+            aria-label="Nouvelle conversation"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105 disabled:opacity-50 dark:bg-olive-light dark:text-[#121212]"
+          >
+            <SquarePen size={15} />
+          </button>
         </div>
-        <div className="flex-1 overflow-y-auto p-2 space-y-1 max-h-[40vh] md:max-h-none">
+
+        <div className="flex-1 space-y-3 overflow-y-auto">
           {conversations.length === 0 && projects.length === 0 && (
-            <p className="text-xs text-muted-foreground p-3">Aucune conversation. Commence ci-dessous !</p>
+            <p className="p-3 text-xs text-sage">Aucune conversation. Commence ci-dessous !</p>
           )}
 
-          {/* Projects */}
+          {/* Projets */}
           {projects.map((p) => {
             const collapsed = collapsedProjects[p.id];
             const convs = grouped.byProject[p.id] || [];
             return (
-              <div key={p.id} className="mb-2">
-                <div className="group flex items-center gap-1 px-1 py-1 rounded-md hover:bg-muted/30">
+              <div key={p.id} className="flex flex-col gap-0.5">
+                <div className="group flex items-center gap-1 rounded-xl px-1">
                   <button
                     onClick={() => setCollapsedProjects((s) => ({ ...s, [p.id]: !s[p.id] }))}
-                    className="flex items-center gap-1.5 flex-1 min-w-0 text-left"
+                    className="flex min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-left text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/75"
                   >
-                    <ChevronRight
-                      size={14}
-                      className={cn("text-muted-foreground transition-transform", !collapsed && "rotate-90")}
-                    />
-                    {collapsed ? <Folder size={14} className="text-primary" /> : <FolderOpen size={14} className="text-primary" />}
-                    <span className="text-xs font-semibold uppercase tracking-wide truncate">{p.name}</span>
-                    <span className="text-[10px] text-muted-foreground ml-auto">{convs.length}</span>
+                    {collapsed ? <ChevronRight size={13} className="text-sage" /> : <ChevronDown size={13} className="text-sage" />}
+                    {collapsed ? <Folder size={14} className="text-olive" /> : <FolderOpen size={14} className="text-olive" />}
+                    <span className="flex-1 truncate">{p.name}</span>
+                    <span className="rounded-full bg-tint px-[7px] py-px text-[11px] tracking-normal text-sage">{convs.length}</span>
                   </button>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <button className="opacity-0 group-hover:opacity-100 p-1 text-muted-foreground hover:text-foreground transition">
+                      <button aria-label="Options du projet" className="p-1 text-sage opacity-0 transition hover:text-foreground focus:opacity-100 group-hover:opacity-100 data-[state=open]:opacity-100">
                         <MoreHorizontal size={14} />
                       </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-48">
                       <DropdownMenuItem onClick={() => handleNewThread(p.id)}>
-                        <Plus size={14} className="mr-2" /> Nouvelle conv. ici
+                        <Plus size={14} className="mr-2 text-sage" /> Nouvelle conv. ici
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onClick={() => {
@@ -369,7 +404,7 @@ export default function Chat() {
                           if (name) renameProject.mutate({ id: p.id, name });
                         }}
                       >
-                        <Pencil size={14} className="mr-2" /> Renommer
+                        <Pencil size={14} className="mr-2 text-sage" /> Renommer
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
@@ -386,9 +421,9 @@ export default function Chat() {
                   </DropdownMenu>
                 </div>
                 {!collapsed && (
-                  <div className="ml-3 pl-2 border-l border-border/40 space-y-0.5">
+                  <div className="ml-[15px] flex flex-col gap-0.5 border-l border-olive/35 pl-2.5">
                     {convs.length === 0 ? (
-                      <p className="text-[11px] text-muted-foreground px-2 py-1">Vide</p>
+                      <p className="px-2 py-1 text-[11px] text-sage">Vide</p>
                     ) : (
                       convs.map(renderConvoItem)
                     )}
@@ -398,63 +433,57 @@ export default function Chat() {
             );
           })}
 
-          {/* Orphans */}
+          {/* Sans projet */}
           {grouped.orphans.length > 0 && (
-            <div className="pt-2">
+            <div className="flex flex-col gap-0.5">
               {projects.length > 0 && (
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground px-2 py-1">
-                  Sans projet
+                <p className="flex items-center gap-2 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground/75">
+                  <Inbox size={14} className="text-sage" /> Sans projet
                 </p>
               )}
               {grouped.orphans.map(renderConvoItem)}
             </div>
           )}
         </div>
-      </aside>
+      </nav>
 
-      {/* Chat area */}
-      <main className="flex-1 flex flex-col md:h-[calc(100vh-5rem)]">
-        <header className="hidden md:flex items-center gap-3 px-6 py-4 border-b border-border/50">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/")}>
-            <ArrowLeft size={20} />
-          </Button>
-          <MessageSquare className="text-primary" size={18} />
-          <div className="flex-1 min-w-0">
-            <h1 className="font-display font-semibold text-foreground truncate">
-              {currentConvo?.title || "Chat documentaire"}
-            </h1>
+      {/* Zone de discussion */}
+      <main className="relative flex min-h-[60vh] min-w-0 flex-1 flex-col lg:min-h-0">
+        <header className="flex items-center gap-3 py-2.5 pl-4 pr-3 lg:pb-3.5 lg:pl-[18px]">
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate text-[26px] leading-[1.1]">{currentConvo?.title || "Chat documentaire"}</h1>
             {currentProject && (
-              <p className="text-xs text-muted-foreground flex items-center gap-1">
-                <Folder size={11} /> {currentProject.name}
+              <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-sage">
+                <Folder size={12} className="text-olive" /> {currentProject.name}
               </p>
             )}
           </div>
           {currentConvo && (
-            <Button variant="ghost" size="sm" onClick={() => startRename(currentConvo)}>
-              <Pencil size={14} className="mr-1.5" /> Renommer
+            <Button variant="outline" size="sm" className="h-[38px] bg-card/80 px-4 text-[13px]" onClick={() => startRename(currentConvo)}>
+              <Pencil size={14} /> Renommer
             </Button>
           )}
         </header>
 
-        <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 md:px-8 py-6">
-          <div className="max-w-3xl mx-auto space-y-6">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 pb-32 pt-2 lg:px-5">
+          <div className="mx-auto flex w-full max-w-[720px] flex-col gap-[26px]">
             {msgsLoading ? (
               <div className="flex justify-center py-10">
-                <Loader2 className="animate-spin text-muted-foreground" />
+                <Loader2 className="animate-spin text-sage" />
               </div>
             ) : messages.length === 0 && !pendingUserText ? (
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-center py-12"
+                className="flex flex-col items-center gap-3.5 py-16 text-center"
               >
-                <div className="w-16 h-16 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
-                  <Sparkles className="text-primary" size={28} />
+                <div className="flex h-[72px] w-[72px] items-center justify-center rounded-3xl bg-gradient-to-br from-[#CFE3EB] to-[#E0E2B4] text-olive-dark shadow-[0_20px_40px_-20px_rgba(51,63,15,0.4)]">
+                  <MessagesSquare size={28} />
                 </div>
-                <h2 className="text-xl font-bold font-display text-foreground mb-2">
-                  Discute avec tes documents
+                <h2 className="mt-1.5 text-[40px] leading-tight tracking-[-0.015em]">
+                  Discute avec tes <em>documents</em>
                 </h2>
-                <p className="text-sm text-muted-foreground max-w-md mx-auto">
+                <p className="max-w-[440px] text-[15px] leading-[1.55] text-sage">
                   Pose une question. Je croise tes documents et garde le fil de la conversation pour des suivis naturels.
                   {currentProject && " Le contexte des autres conversations du projet est partagé."}
                 </p>
@@ -463,60 +492,31 @@ export default function Chat() {
               <>
                 {messages.map((m) => (
                   <MessageBubble key={m.id} role={m.role}>
-                    <div className="whitespace-pre-wrap leading-relaxed">
-                      {renderContent(m.content, m.sources)}
-                    </div>
-                    {m.role === "assistant" && m.sources?.length > 0 && (
-                      <div className="mt-3 pt-3 border-t border-border/40 flex flex-wrap gap-1.5">
-                        {m.sources.map((s) => (
-                          <button
-                            key={s.id + s.index}
-                            onClick={() => setSelectedDocId(s.id)}
-                            className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition"
-                          >
-                            [{s.index}] {s.filename}
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                    <div className="whitespace-pre-wrap">{renderContent(m.content, m.sources)}</div>
+                    {m.role === "assistant" && m.sources?.length > 0 && <div className="mt-3">{sourceChips(m.sources)}</div>}
                   </MessageBubble>
                 ))}
                 <AnimatePresence>
-                  {/* User's pending message while waiting for first token */}
+                  {/* Message de l'utilisateur en attente du premier jeton */}
                   {pendingUserText && (
                     <MessageBubble role="user" animate>
                       <div className="whitespace-pre-wrap">{pendingUserText}</div>
                     </MessageBubble>
                   )}
-                  {/* Live streaming assistant bubble */}
+                  {/* Bulle de l'assistant en streaming */}
                   {(isStreaming || streamingContent) && (
                     <MessageBubble role="assistant" animate>
-                      <div className="whitespace-pre-wrap leading-relaxed">
-                        {streamingContent
-                          ? renderContent(streamingContent, streamingSources)
-                          : (
-                            <div className="flex items-center gap-2 text-muted-foreground text-sm">
-                              <Loader2 className="animate-spin" size={14} />
-                              Tidy AI réfléchit…
-                            </div>
+                      {streamingContent ? (
+                        <div className="whitespace-pre-wrap">
+                          {renderContent(streamingContent, streamingSources)}
+                          {isStreaming && (
+                            <span className="ml-0.5 inline-block h-[18px] w-2 animate-pulse rounded-sm bg-olive align-text-bottom" />
                           )}
-                        {isStreaming && streamingContent && (
-                          <span className="inline-block w-0.5 h-4 bg-primary ml-0.5 animate-pulse align-text-bottom" />
-                        )}
-                      </div>
-                      {streamingSources.length > 0 && (
-                        <div className="mt-3 pt-3 border-t border-border/40 flex flex-wrap gap-1.5">
-                          {streamingSources.map((s) => (
-                            <button
-                              key={s.id + s.index}
-                              onClick={() => setSelectedDocId(s.id)}
-                              className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition"
-                            >
-                              [{s.index}] {s.filename}
-                            </button>
-                          ))}
                         </div>
+                      ) : (
+                        <ThinkingPill label="Tidy AI réfléchit…" />
                       )}
+                      {streamingSources.length > 0 && <div className="mt-3">{sourceChips(streamingSources)}</div>}
                     </MessageBubble>
                   )}
                 </AnimatePresence>
@@ -525,70 +525,81 @@ export default function Chat() {
           </div>
         </div>
 
-        {/* Composer */}
-        <div className="border-t border-border/50 px-4 md:px-8 py-4 bg-background/80 backdrop-blur-xl">
-          <div className="max-w-3xl mx-auto">
-            <div className="relative flex items-end gap-2 rounded-2xl border border-border bg-card p-2 focus-within:border-primary/50 transition-colors">
-              <Textarea
-                ref={textareaRef}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    handleSend();
-                  }
-                }}
-                placeholder="Pose ta question (Entrée pour envoyer, Maj+Entrée pour une nouvelle ligne)…"
-                rows={1}
-                className="resize-none border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 min-h-[40px] max-h-40 text-sm"
-                  disabled={isStreaming || !threadId}
-                />
-              {isStreaming ? (
-                <Button
-                  size="icon"
-                  onClick={cancelStream}
-                  variant="destructive"
-                  className="rounded-xl shrink-0"
-                  title="Arrêter la génération"
-                >
-                  <X size={16} />
-                </Button>
-              ) : (
-                <Button
-                  size="icon"
-                  onClick={handleSend}
-                  disabled={!input.trim() || !threadId}
-                  className="rounded-xl shrink-0"
-                >
-                  <Send size={16} />
-                </Button>
-              )}
-            </div>
+        {/* Composeur flottant */}
+        <div className="absolute inset-x-0 bottom-3 mx-auto w-[calc(100%-2rem)] max-w-[760px] lg:bottom-4">
+          <div className="flex min-h-[62px] items-center gap-3 rounded-[32px] bg-card/95 py-2 pl-[22px] pr-2 shadow-float backdrop-blur-xl focus-within:shadow-[0_24px_50px_-20px_rgba(18,18,18,0.3),0_0_0_1.5px_hsl(var(--olive)/0.5)]">
+            <Textarea
+              ref={textareaRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  handleSend();
+                }
+              }}
+              placeholder="Pose ta question…"
+              title="Entrée pour envoyer, Maj+Entrée pour une nouvelle ligne"
+              rows={1}
+              className="max-h-40 min-h-[40px] flex-1 resize-none rounded-none border-0 bg-transparent p-0 py-2.5 text-[14.5px] shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+              disabled={isStreaming || !threadId}
+            />
+            {isStreaming ? (
+              <Button
+                size="icon"
+                onClick={cancelStream}
+                variant="danger"
+                className="h-[46px] w-[46px] shrink-0"
+                title="Arrêter la génération"
+                aria-label="Arrêter la génération"
+              >
+                <Square size={16} />
+              </Button>
+            ) : (
+              <Button
+                size="icon"
+                onClick={handleSend}
+                disabled={!input.trim() || !threadId}
+                className="h-[46px] w-[46px] shrink-0"
+                aria-label="Envoyer"
+              >
+                <ArrowUp size={18} />
+              </Button>
+            )}
           </div>
         </div>
       </main>
 
       <DocumentDetails doc={selectedDoc ?? null} onClose={() => setSelectedDocId(null)} />
 
-      {/* New project dialog */}
+      {/* Nouveau projet */}
       <Dialog open={newProjectOpen} onOpenChange={setNewProjectOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-[420px]">
           <DialogHeader>
-            <DialogTitle>Nouveau projet</DialogTitle>
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#EEF0D8] text-[#4A5A12] dark:bg-secondary dark:text-olive-light">
+                <FolderPlus size={18} />
+              </div>
+              <DialogTitle className="text-[26px] font-normal">Nouveau projet</DialogTitle>
+            </div>
           </DialogHeader>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm leading-normal text-sage">
             Regroupe plusieurs conversations sur une même tâche complexe. L'IA partage le contexte entre conversations d'un projet.
           </p>
-          <Input
-            autoFocus
-            placeholder="Ex: Audit financier 2026"
-            value={newProjectName}
-            onChange={(e) => setNewProjectName(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter") handleCreateProject(); }}
-          />
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setNewProjectOpen(false)}>Annuler</Button>
+          <div className="flex flex-col gap-[7px]">
+            <label htmlFor="project-name" className="text-[13px] font-medium">Nom du projet</label>
+            <Input
+              id="project-name"
+              autoFocus
+              placeholder="Ex: Audit financier 2026"
+              value={newProjectName}
+              onChange={(e) => setNewProjectName(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter") handleCreateProject(); }}
+              className="h-[46px] rounded-[14px]"
+            />
+          </div>
+          <DialogFooter className="gap-2 sm:gap-0">
+            <Button variant="secondary" onClick={() => setNewProjectOpen(false)}>Annuler</Button>
             <Button onClick={handleCreateProject} disabled={!newProjectName.trim() || createProject.isPending}>
               Créer
             </Button>
@@ -596,46 +607,5 @@ export default function Chat() {
         </DialogContent>
       </Dialog>
     </div>
-  );
-}
-
-function MessageBubble({
-  role,
-  children,
-  animate,
-}: {
-  role: "user" | "assistant";
-  children: React.ReactNode;
-  animate?: boolean;
-}) {
-  const isUser = role === "user";
-  const Wrapper = animate ? motion.div : "div";
-  const animProps = animate
-    ? { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0 } }
-    : {};
-  return (
-    <Wrapper
-      {...animProps}
-      className={cn("flex gap-3", isUser ? "flex-row-reverse" : "flex-row")}
-    >
-      <div
-        className={cn(
-          "w-8 h-8 rounded-lg flex items-center justify-center shrink-0",
-          isUser ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary"
-        )}
-      >
-        {isUser ? <User size={16} /> : <Bot size={16} />}
-      </div>
-      <div
-        className={cn(
-          "rounded-2xl px-4 py-2.5 text-sm max-w-[85%]",
-          isUser
-            ? "bg-primary text-primary-foreground"
-            : "text-foreground"
-        )}
-      >
-        {children}
-      </div>
-    </Wrapper>
   );
 }

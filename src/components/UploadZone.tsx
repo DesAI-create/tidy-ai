@@ -1,15 +1,18 @@
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
-import { Upload, Check, AlertCircle } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowDownToLine, Check, CloudUpload, FileX, LoaderCircle, RotateCcw, Upload, type LucideIcon } from "lucide-react";
+import { motion } from "framer-motion";
 import { ACCEPTED_FILE_TYPES, MAX_FILE_SIZE } from "@/lib/file-utils";
 import { useUploadDocument } from "@/hooks/useDocuments";
-import { Progress } from "@/components/ui/progress";
+import { cn } from "@/lib/utils";
+
+type UploadState = "idle" | "uploading" | "success" | "error";
 
 export function UploadZone() {
   const uploadMutation = useUploadDocument();
   const [uploadProgress, setUploadProgress] = useState(0);
-  const [uploadState, setUploadState] = useState<"idle" | "uploading" | "success" | "error">("idle");
+  const [uploadState, setUploadState] = useState<UploadState>("idle");
+  const [fileName, setFileName] = useState("");
 
   const onDrop = useCallback(
     async (acceptedFiles: File[]) => {
@@ -17,6 +20,7 @@ export function UploadZone() {
         if (file.size > MAX_FILE_SIZE) {
           continue;
         }
+        setFileName(file.name);
         setUploadState("uploading");
         setUploadProgress(0);
 
@@ -53,61 +57,94 @@ export function UploadZone() {
     multiple: false,
   });
 
+  const view = uploadState === "idle" && isDragActive ? "drag" : uploadState;
+
+  const skin: Record<string, { box: string; tile: string; icon: LucideIcon }> = {
+    idle: {
+      box: "border-[1.5px] border-dashed border-olive/45 bg-card/70 hover:border-olive",
+      tile: "bg-[#F2F5EC] text-olive dark:bg-secondary",
+      icon: CloudUpload,
+    },
+    drag: {
+      box: "border-[1.5px] border-dashed border-olive bg-gradient-to-br from-sky/45 to-olive-light/35 shadow-[0_20px_40px_-20px_rgba(51,63,15,0.35)]",
+      tile: "bg-foreground text-olive-light",
+      icon: ArrowDownToLine,
+    },
+    uploading: { box: "border-[1.5px] border-transparent bg-card shadow-card", tile: "bg-[#EEF4F7] text-[#2F5A6E]", icon: LoaderCircle },
+    success: { box: "border-[1.5px] border-olive-dark/25 bg-card", tile: "bg-olive-dark text-olive-light", icon: Check },
+    error: { box: "border-[1.5px] border-destructive/40 bg-destructive/5", tile: "bg-destructive/10 text-[#A23F2A]", icon: FileX },
+  };
+  const s = skin[view];
+  const Icon = s.icon;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.2 }}
-    >
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.15 }}>
       <div
         {...getRootProps()}
-        className={`glass-card-hover rounded-2xl p-8 text-center cursor-pointer transition-all duration-300 border-2 border-dashed ${
-          isDragActive
-            ? "border-primary bg-primary/5"
-            : "border-border hover:border-primary/40"
-        }`}
+        className={cn(
+          "flex cursor-pointer items-center gap-5 rounded-[26px] px-6 py-[22px] transition-all duration-300",
+          s.box,
+        )}
       >
         <input {...getInputProps()} />
-        <AnimatePresence mode="wait">
-          {uploadState === "idle" && (
-            <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <div className="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center mx-auto mb-4">
-                <Upload className="text-primary-foreground" size={24} />
-              </div>
-              <p className="text-foreground font-medium text-lg mb-1">
-                {isDragActive ? "Déposez votre fichier ici" : "Glissez-déposez un fichier"}
-              </p>
-              <p className="text-muted-foreground text-sm">
-                PDF, DOCX, TXT, Images, Excel, PPTX, Audio, Vidéo — Max 50 Mo
-              </p>
-            </motion.div>
+        <div className={cn("flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-[18px]", s.tile)}>
+          <Icon size={22} className={view === "uploading" ? "animate-spin" : undefined} />
+        </div>
+
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          {(view === "idle" || view === "drag") && (
+            <>
+              <div className="text-[15.5px] font-medium">{view === "drag" ? "Relâchez pour téléverser" : "Glissez-déposez un fichier"}</div>
+              <div className="text-[13px] text-sage">PDF, DOCX, TXT, Images, Excel, PPTX, Audio, Vidéo — Max 50 Mo</div>
+            </>
           )}
-          {uploadState === "uploading" && (
-            <motion.div key="uploading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <div className="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center mx-auto mb-4 animate-pulse-soft">
-                <Upload className="text-primary-foreground" size={24} />
+          {view === "uploading" && (
+            <>
+              <div className="truncate text-[15.5px] font-medium">{fileName || "Téléversement en cours..."}</div>
+              <div className="flex items-center gap-3">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#EEF1E6] dark:bg-secondary">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-sky via-olive-light to-olive transition-[width] duration-200"
+                    style={{ width: `${uploadProgress}%` }}
+                  />
+                </div>
+                <span className="text-[12.5px] tabular-nums text-sage">{uploadProgress} %</span>
               </div>
-              <p className="text-foreground font-medium mb-3">Téléversement en cours...</p>
-              <Progress value={uploadProgress} className="max-w-xs mx-auto h-2" />
-            </motion.div>
+            </>
           )}
-          {uploadState === "success" && (
-            <motion.div key="success" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>
-              <div className="w-14 h-14 rounded-2xl bg-success flex items-center justify-center mx-auto mb-4">
-                <Check className="text-success-foreground" size={24} />
-              </div>
-              <p className="text-success font-medium">Fichier analysé avec succès !</p>
-            </motion.div>
+          {view === "success" && (
+            <>
+              <div className="text-[15.5px] font-medium">Fichier analysé avec succès !</div>
+              <div className="truncate text-[13px] text-olive-dark">{fileName}</div>
+            </>
           )}
-          {uploadState === "error" && (
-            <motion.div key="error" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}>
-              <div className="w-14 h-14 rounded-2xl bg-destructive flex items-center justify-center mx-auto mb-4">
-                <AlertCircle className="text-destructive-foreground" size={24} />
-              </div>
-              <p className="text-destructive font-medium">Erreur lors du téléversement</p>
-            </motion.div>
+          {view === "error" && (
+            <>
+              <div className="text-[15.5px] font-medium text-[#A23F2A]">Erreur lors du téléversement</div>
+              <div className="text-[13px] text-sage">{fileName} — vérifiez le format (max 50 Mo) puis réessayez.</div>
+            </>
           )}
-        </AnimatePresence>
+        </div>
+
+        {view === "idle" && (
+          <span className="flex h-[42px] shrink-0 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background dark:bg-olive-light dark:text-[#121212]">
+            <Upload size={16} />
+            Parcourir
+          </span>
+        )}
+        {view === "error" && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setUploadState("idle");
+            }}
+            className="flex h-[42px] shrink-0 items-center gap-2 rounded-full bg-card px-5 text-sm font-medium shadow-[0_6px_16px_-10px_rgba(18,18,18,0.35)]"
+          >
+            <RotateCcw size={15} />
+            Réessayer
+          </button>
+        )}
       </div>
     </motion.div>
   );
