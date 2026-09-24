@@ -81,7 +81,7 @@ describe("useStreamChat", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it("accumulates streamed content chunks and clears isStreaming on completion", async () => {
+  it("accumulates streamed content chunks then clears the streaming bubble once persisted", async () => {
     mockSupabase.auth.getSession.mockResolvedValue({
       data: { session: { access_token: "tok" } },
     });
@@ -106,7 +106,9 @@ describe("useStreamChat", () => {
       });
     });
 
-    expect(result.current.streamingContent).toBe("Bonjour le monde");
+    // Once the response is persisted (query invalidated/refetched), the local
+    // streaming bubble is cleared — the message now lives in "messages".
+    expect(result.current.streamingContent).toBe("");
     expect(result.current.isStreaming).toBe(false);
     expect(result.current.error).toBeNull();
   });
