@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { corsHeaders } from "../_shared/cors.ts";
 import { createUserClient } from "../_shared/supabase-client.ts";
+import { hybridChunkSearch, expandWithLinkedDocs, buildSourcesAndContext } from "../_shared/retrieval.ts";
 
 interface ChatMessage { role: "user" | "assistant"; content: string }
 
@@ -100,77 +101,19 @@ serve(async (req) => {
     let contentContext = "";
 
     if (docs && docs.length > 0) {
-      let vectorHit = false;
-      try {
-        const embRes = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2:embedContent?key=${GEMINI_API_KEY}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              model: "models/gemini-embedding-2",
-              content: { parts: [{ text: lastUserMsg }] },
-              // Must match the 768 dims used when embedding chunks in
-              // analyze-document, or match_chunks compares vectors of
-              // different shapes and fails.
-              outputDimensionality: 768,
-            }),
-          }
-        );
-        if (embRes.ok) {
-          const embData = await embRes.json();
-          const queryEmbedding = embData?.embedding?.values;
-          if (queryEmbedding && queryEmbedding.length > 0) {
-            const { data: chunks } = await supabaseUser.rpc("match_chunks", {
-              query_embedding: `[${queryEmbedding.join(",")}]`,
-              match_threshold: 0.45,
-              match_count: 12,
-              p_user_id: user.id,
-            });
-            if (chunks && chunks.length > 0) {
-              vectorHit = true;
-              const byDoc: Record<string, { docId: string; chunks: string[]; bestSim: number }> = {};
-              for (const c of chunks) {
-                if (!byDoc[c.document_id]) {
-                  byDoc[c.document_id] = { docId: c.document_id, chunks: [], bestSim: c.similarity };
-                }
-                byDoc[c.document_id].chunks.push(c.content);
-                byDoc[c.document_id].bestSim = Math.max(byDoc[c.document_id].bestSim, c.similarity);
-              }
-              const topDocEntries = Object.values(byDoc)
-                .sort((a, b) => b.bestSim - a.bestSim)
-                .slice(0, 5);
-              const topDocIds = topDocEntries.map((e) => e.docId);
-              const topDocs = topDocIds.map((id) => docs.find((d) => d.id === id)!).filter(Boolean);
+      // Recherche hybride (semantique + lexicale, fusion RRF) — voir _shared/retrieval.ts.
+      // Remplace la recherche vectorielle seule : validee empiriquement comme superieure
+      // (search-eval/, 58 requetes annotees, MRR 0.983 vs 0.943 pour le vectoriel seul).
+      const hybrid = await hybridChunkSearch(supabaseUser, GEMINI_API_KEY, lastUserMsg, user.id);
 
-              const { data: linkRows } = await supabaseUser
-                .from("document_links")
-                .select("source_document_id, target_document_id, relation_label")
-                .or(`source_document_id.in.(${topDocIds.join(",")}),target_document_id.in.(${topDocIds.join(",")})`);
-              const linkedIds = new Set<string>();
-              (linkRows || []).forEach((l: { source_document_id: string; target_document_id: string; relation_label: string }) => {
-                const other = topDocIds.includes(l.source_document_id) ? l.target_document_id : l.source_document_id;
-                if (!topDocIds.includes(other)) linkedIds.add(other);
-              });
-              const linkedDocs = linkedIds.size > 0 ? docs.filter((d) => linkedIds.has(d.id)) : [];
-
-              const allRelevant = [...topDocs, ...linkedDocs];
-              sources = allRelevant.map((d, i) => ({ index: i + 1, filename: d.original_filename, id: d.id }));
-              contentContext = allRelevant.map((d, i) => {
-                const isLinked = i >= topDocs.length;
-                const tag = isLinked ? " (lié au réseau)" : "";
-                const entry = byDoc[d.id];
-                const text = entry ? entry.chunks.join("\n\n") : (d.content_text || "").slice(0, 4000);
-                return `--- [Doc ${i + 1}] "${d.original_filename}" (catégorie: ${d.category})${tag} ---\n${text}`;
-              }).join("\n\n");
-            }
-          }
-        }
-      } catch (vecErr) {
-        console.error("Vector search failed, falling back to AI ranking:", vecErr);
+      if (hybrid.hit) {
+        const topDocs = hybrid.topDocIds.map((id) => docs.find((d) => d.id === id)!).filter(Boolean);
+        const linkedIds = await expandWithLinkedDocs(supabaseUser, hybrid.topDocIds);
+        const linkedDocs = linkedIds.length > 0 ? docs.filter((d) => linkedIds.includes(d.id)) : [];
+        ({ sources, contentContext } = buildSourcesAndContext(topDocs, linkedDocs, hybrid.byDocChunks));
       }
 
-      if (!vectorHit) {
+      if (!hybrid.hit) {
         const convoSnippet = messages.slice(-6).map((m) => `${m.role}: ${m.content}`).join("\n");
         const docsContext = docs.map((d, i) =>
           `[${i}] "${d.original_filename}" | Catégorie: ${d.category} | Résumé: ${d.summary} | Mots-clés: ${(d.keywords || []).join(", ")}`

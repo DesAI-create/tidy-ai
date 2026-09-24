@@ -46,7 +46,7 @@ serve(async (req) => {
 
     const exportRes = await fetch(`${SANDBOX_URL}/v1/export`, {
       method: "POST",
-      headers: { "X-Sandbox-Secret": SANDBOX_SECRET, "Content-Type": "application/json" },
+      headers: { "X-Sandbox-Secret": SANDBOX_SECRET, "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" },
       body: JSON.stringify({ sandbox_session_id: session.sandbox_session_id }),
     });
     if (!exportRes.ok) return jsonError("Échec de l'export du fichier", 502);
