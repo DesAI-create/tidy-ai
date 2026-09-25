@@ -15,9 +15,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Geist", "system-ui", "sans-serif"],
-        display: ["Newsreader", "Georgia", "serif"],
-        mono: ["Geist Mono", "ui-monospace", "monospace"],
+        sans: ["Sen", "system-ui", "sans-serif"],
+        display: ["Sen", "system-ui", "sans-serif"],
+        mono: ["Sen", "system-ui", "sans-serif"],
       },
       colors: {
         olive: {

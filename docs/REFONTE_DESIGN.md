@@ -39,7 +39,7 @@ Pour revoir l'ancien front : `git checkout front-avant-refonte`.
 
 Un mode sombre complet est défini dans le bloc `.dark` (fond `#0E110A`, cartes `#171B10`, accent olive clair).
 
-**Typographie** : Newsreader (titres, chiffres clés, italique sur le mot clé) et Geist / Geist Mono (interface).
+**Typographie** : Sen pour tout (texte, titres, chiffres, police à chasse fixe), déclarée dans `tailwind.config.ts` (`sans`, `display`, `mono`) et chargée dans `src/index.css`. Sen n'existe pas en italique : les mots balisés `<em>` s'affichent en italique simulé par le navigateur. La première version du design utilisait Newsreader + Geist.
 
 **Formes** : cartes blanches flottantes (rayon 24-28 px, ombres longues teintées olive), boutons en pilule,
 éléments de navigation en rectangles à léger arrondi (12 px). Classes utilitaires : `.surface`, `.surface-hover`,
