@@ -5,7 +5,7 @@
 Refonte visuelle complète du front (design v2), sans changement de logique métier. Détails et décisions : [docs/REFONTE_DESIGN.md](docs/REFONTE_DESIGN.md).
 
 ### Design
-- Nouveau système visuel : palette bleu-gris / olive / quasi-noir, Newsreader + Geist, cartes flottantes, mode sombre (Paramètres > Apparence)
+- Nouveau système visuel : palette bleu-gris / olive / quasi-noir, police Sen partout, cartes flottantes, mode sombre (Paramètres > Apparence)
 - Sidebar flottante repliable (bouton au survol du haut, Ctrl/⌘ + B, état mémorisé) qui remplace la barre de navigation du bas ; barre pilule et tiroir de menu sur mobile
 - Toutes les pages refaites : connexion, accueil, documents (+ tiroir de détail), recherche, chat, analyse Excel, graphe, sources, paramètres, guide, 404
 - Composants shadcn restylés à la source (variantes de bouton `ai` et `danger`)
